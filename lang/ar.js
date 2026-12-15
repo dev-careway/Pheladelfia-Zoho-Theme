@@ -1196,6 +1196,8 @@ window.PH_I18N.ar = {
     "Get directions": "احصل على الاتجاهات",
     "Open full size": "عرض بالحجم الكامل",
     "Branch": "الفرع",
+    "Founded": "التأسيس",
+    "sq ft nursery": "قدم مربع مساحة المشتل",
     "See your trees before they are delivered": "شاهد أشجارك قبل توصيلها",
     "Our nursery in Al Ajban covers more than 1.5 million square feet. Walk the rows with our team, see each specimen in person and reserve the exact tree for your project.": "يمتد مشتلنا في العجبان على أكثر من 1.5 مليون قدم مربع. تجوّل بين الصفوف مع فريقنا، وشاهد كل عيّنة بنفسك، واحجز الشجرة المناسبة لمشروعك تمامًا.",
     "Request a project quote": "اطلب عرض سعر لمشروعك",
