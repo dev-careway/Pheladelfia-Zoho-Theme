@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <script>window.zs_site_resource_path = window.zs_site_resource_path || "";</script>
-  <meta name="ph-theme-build" content="pheladelfia-20261215-v910">
+  <meta name="ph-theme-build" content="pheladelfia-20261215-v911">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script id="ph-language-bootstrap">(function(){
     try{
@@ -401,9 +401,11 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
 
-    <a class="ph-logo" href="/" aria-label="Pheladelfia home">
+    <a class="ph-logo has-white" href="/" aria-label="Pheladelfia home">
       <!-- The compact company mark has no square canvas or duplicated captions. -->
       <img class="ph-store-logo" src="{{ ph_img }}/logo-mark.png" alt="Pheladelfia Agricultural" data-ph-fallback-src="{% if page.logo.url %}{{ page.logo.url }}{% else %}{{ ph_img }}/logo-full.png{% endif %}" onerror="this.onerror=null;this.src=this.getAttribute('data-ph-fallback-src')">
+      <!-- V9.1.1: pre-rendered white mark for the transparent home header (no runtime processing). -->
+      <img class="ph-store-logo ph-logo-white" src="{{ ph_img }}/logo-mark-white.png" alt="" aria-hidden="true" onerror="this.closest('.ph-logo').classList.remove('has-white');this.remove()">
       <!-- V9.0.6: flat white mark on the transparent home header (no baked-in shadow). -->
       <svg class="ph-logo-filter" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs><filter id="ph-logo-white" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -5.083 -9.979 -1.938 0 7.5" result="dark"/><feComponentTransfer in="dark" result="darkB"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feComponentTransfer in="SourceAlpha" result="solid"><feFuncA type="linear" slope="4" intercept="-2.7"/></feComponentTransfer><feComposite in="darkB" in2="solid" operator="in"/></filter></defs></svg>
     </a>
