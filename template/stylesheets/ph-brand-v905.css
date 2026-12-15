@@ -83,3 +83,16 @@ html:lang(ar) .ph-body .ph-header-top .ph-logo-sub b {
   .ph-body .ph-header-top .ph-logo img.ph-store-logo { height:60px; max-width:100px; }
   .ph-body .ph-header-top .ph-logo-sub { display:none; }
 }
+
+/* V9.0.9: hero polish — readable menu over photos, headline spacing, brighter eyebrow, slider controls aligned with the copy */
+.ph-body.is-home .ph-hero-slider .ph-hero-overlay::after { content:""; position:absolute; inset:0 0 auto 0; height:min(340px,48%); background:linear-gradient(180deg,rgba(6,18,10,.62) 0%,rgba(6,18,10,.3) 55%,rgba(6,18,10,0) 100%); pointer-events:none; }
+.ph-body.is-home > .ph-header .ph-nav-list > li > a,
+.ph-body.is-home > .ph-header :is(.ph-lang,.ph-account-link) { text-shadow:0 1px 10px rgba(0,0,0,.45); }
+.ph-body.is-home > .ph-header:is(.is-solid,:has(.ph-drop:hover),:has(.ph-drop:focus-within),:has(.ph-account-menu[open]),:has(.is-search-open)) :is(.ph-nav-list > li > a,.ph-lang,.ph-account-link) { text-shadow:none; }
+.ph-body .ph-hero-slider .ph-hero-copy .ph-eyebrow { color:#F3E8C6; text-shadow:0 1px 10px rgba(0,0,0,.55); }
+.ph-body .ph-hero-slider .ph-hero-title { margin-bottom:0; }
+.ph-body .ph-hero-slider .ph-hero-lead { margin-top:18px; }
+.ph-body .ph-hero-slider .ph-hero-controls { left:0; right:0; max-width:1440px; margin-inline:auto; padding-inline:clamp(20px,4vw,64px); box-sizing:border-box; justify-content:flex-start; bottom:4.6rem; }
+@media(max-width:640px) {
+  .ph-body .ph-hero-slider .ph-hero-controls { padding-inline:20px; bottom:3.4rem; }
+}
