@@ -159,18 +159,16 @@
 </section>
 
 <!-- ===== Featured plants ===== -->
-<section class="ph-section ph-section-sand" data-ph-best-section>
+<section class="ph-section ph-section-sand ph-feat" data-ph-best-section>
   <div class="ph-wrap">
-    <div class="ph-sec-head ph-sec-head-row">
-      <div class="ph-sec-head-text">
-        <span class="ph-eyebrow">From our nursery</span>
-        <h2 class="ph-sec-title">Featured plants</h2>
-        <p class="ph-sec-sub">Real specimens from our catalogue — prices in AED, exclusive of 5% VAT.</p>
-      </div>
-      <a class="ph-btn ph-btn-outline ph-btn-sm" href="/all-collections">Shop all plants</a>
+    <div class="ph-sec-head ph-sec-head-center ph-orn-head">
+      <span class="ph-eyebrow">From our nursery</span>
+      <h2 class="ph-sec-title">Featured plants</h2>
+      <p class="ph-sec-sub">Real specimens from our catalogue — prices in AED, exclusive of 5% VAT.</p>
     </div>
     <div class="ph-feature-grid" data-ph-best-sellers aria-busy="true"></div>
     <p class="ph-copy" data-ph-catalog-status><span data-ph-catalog-loading>Loading plants…</span> <a href="/all-collections">Browse collections</a></p>
+    <div class="ph-feat-more"><a class="ph-btn-lux" href="/all-collections">Shop all plants</a></div>
   </div>
 </section>
 
@@ -198,14 +196,16 @@
 
 {% include "_certifications" %}
 
-<!-- ===== Clients (static row) ===== -->
-<section class="ph-section">
+<!-- ===== Clients (marquee) ===== -->
+<section class="ph-section ph-clients">
   <div class="ph-wrap">
-    <div class="ph-sec-head ph-sec-head-center">
+    <div class="ph-sec-head ph-sec-head-center ph-orn-head">
       <span class="ph-eyebrow">Trusted by</span>
       <h2 class="ph-sec-title">Our clients</h2>
     </div>
-    <ul class="ph-logo-row" aria-label="Clients">
+  </div>
+  <div class="ph-logo-marquee">
+    <ul class="ph-logo-track" data-ph-logo-track aria-label="Clients">
       <li class="ph-logo-item"><img src="{{ ph_img }}/logos/abu-dhabi-municipality.jpeg" alt="Abu Dhabi Municipality" loading="lazy"></li>
       <li class="ph-logo-item"><img src="{{ ph_img }}/logos/adnoc.png" alt="ADNOC" loading="lazy"></li>
       <li class="ph-logo-item"><img src="{{ ph_img }}/logos/aecom.png" alt="AECOM" loading="lazy"></li>
@@ -224,5 +224,29 @@
       <li class="ph-logo-item"><img src="{{ ph_img }}/logos/silal.jpeg" alt="Silal" loading="lazy"></li>
       <li class="ph-logo-item"><img src="{{ ph_img }}/logos/turner-townsend.png" alt="Turner &amp; Townsend" loading="lazy"></li>
     </ul>
+  </div>
+</section>
+
+<!-- ===== Visit the nursery (map) ===== -->
+<section class="ph-visit" aria-labelledby="ph-visit-title">
+  <div class="ph-visit-map">
+    <iframe src="https://maps.google.com/maps?q=Pheladelfia+Agricultural+Al+Ajban+Abu+Dhabi&amp;t=k&amp;z=16&amp;output=embed" title="Pheladelfia Agricultural LLC — Al Ajban, Abu Dhabi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+  <div class="ph-visit-inner">
+    <div class="ph-visit-card">
+      <span class="ph-eyebrow">Visit the nursery</span>
+      <h2 class="ph-visit-title" id="ph-visit-title">Al Ajban, Abu Dhabi</h2>
+      <p class="ph-visit-lead">Visit our nursery, share your planting schedule or speak with our team.</p>
+      <ul class="ph-visit-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Nursery: Farm No. 563 &amp; 564, Al Ajban, Muwailih, Abu Dhabi</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg><a href="{{ ph_maps_url_branch }}" target="_blank" rel="noopener">{{ ph_address_branch }}</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span>{{ ph_hours }}</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><a href="{{ ph_phone_tel }}" dir="ltr">{{ ph_phone_display }}</a></li>
+      </ul>
+      <div class="ph-visit-actions">
+        <a class="ph-btn-lux" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pheladelfia+Agricultural+Al+Ajban+Abu+Dhabi" target="_blank" rel="noopener">Get directions</a>
+        <a class="ph-btn-line" href="{{ ph_whatsapp_url }}" target="_blank" rel="noopener">WhatsApp our nursery team</a>
+      </div>
+    </div>
   </div>
 </section>
