@@ -752,3 +752,8 @@ html[dir=rtl] .ph-body .ph-visit2-list dt { letter-spacing:0; font-size:13px; }
   .ph-body .ph-visit2-list > div { grid-template-columns:1fr; gap:4px; }
   .ph-body .ph-visit2-btn { width:100%; justify-content:center; }
 }
+
+/* V9.7.0: logo tab a little smaller. */
+.ph-body .ph-header-top .ph-logo img.ph-store-logo { height:60px; max-width:112px; }
+@media(max-width:980px) { .ph-body .ph-header-top .ph-logo img.ph-store-logo { height:48px; max-width:84px; } }
+@media(max-width:640px) { .ph-body .ph-header-top .ph-logo img.ph-store-logo { height:36px; max-width:60px; } }
