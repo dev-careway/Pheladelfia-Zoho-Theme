@@ -269,3 +269,10 @@ html[dir=rtl] body.ph-body :is(main h1,main h2,main h3,.ph-hero-title,.ph-displa
 .ph-body .ph-trust-grid::before { content:""; position:absolute; left:28px; right:28px; top:-1px; height:2px; border-radius:2px; background:linear-gradient(90deg,transparent 0%,#E9D889 18%,#ECCC6C 50%,#E9D889 82%,transparent 100%); pointer-events:none; }
 .ph-body .ph-trust-item + .ph-trust-item { border-inline-start-color:rgba(214,190,120,.45); }
 .ph-body .ph-trust-icon { background:radial-gradient(circle at 30% 25%,#FFFDF5 0%,#F6EED3 70%); box-shadow:inset 0 0 0 1px #E2CD86; color:#A8873A; }
+
+/* V9.4.8: thin gold line along the bottom of the top bar; the logo tab overlaps it by 1px so the line stops at the tab. */
+.ph-body .ph-topbar { box-shadow:inset 0 -1px 0 #D9C27A; }
+.ph-body.is-home > .ph-header .ph-header-top .ph-logo { margin-top:-15px; }
+@media(max-width:980px) {
+  .ph-body.is-home > .ph-header .ph-header-top .ph-logo { margin-top:-11px; }
+}
