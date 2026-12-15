@@ -242,3 +242,7 @@ html[dir=rtl] body.ph-body :is(main h1,main h2,main h3,.ph-hero-title,.ph-displa
   .ph-body .ph-hero-slider .ph-hero-lead { font-size:14.5px; line-height:1.7; margin-top:12px; }
   .ph-body .ph-hero-slider .ph-hero-actions { margin-top:22px; }
 }
+
+/* V9.4.4: logo box (and the top bar it hangs from) in the brand ivory #FAF9F5 instead of pure white. */
+.ph-body.is-home > .ph-header .ph-header-top .ph-logo::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130' preserveAspectRatio='none'%3E%3Cpath d='M0 0H200V70C200 94 152 102 121 109C109 112 103 118 100 130C97 118 91 112 79 109C48 102 0 94 0 70Z' fill='%23FAF9F5'/%3E%3Cpath d='M196 70C196 91 150 98 120 105C109 108 103 113 100 123C97 113 91 108 80 105C50 98 4 91 4 70' fill='none' stroke='%23d4bd7f' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+.ph-body .ph-header:not(.is-stuck) .ph-topbar { background:#FAF9F5; }
