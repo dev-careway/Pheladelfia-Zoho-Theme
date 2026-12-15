@@ -1193,6 +1193,7 @@ window.PH_I18N.ar = {
     "Shop the collection": "تسوّق المجموعة",
     "Rare & Ancient": "نادرة ومعمّرة",
     "Shrubs": "الشجيرات",
+    "Get directions": "احصل على الاتجاهات",
     "Request a project quote": "اطلب عرض سعر لمشروعك",
     "Ancient specimen olive tree with a sculptural trunk": "شجرة زيتون عتيقة بجذع منحوت",
     "Cacti & succulents for the heat": "صبار وعصاريات تتحمل الحر",
