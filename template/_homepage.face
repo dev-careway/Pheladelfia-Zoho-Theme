@@ -6,11 +6,11 @@
       <div class="ph-hero-overlay" aria-hidden="true"></div>
       <div class="ph-wrap">
         <div class="ph-hero-copy">
-          <span class="ph-eyebrow">Signature specimens · Since 2004</span>
-          <h1 class="ph-hero-title">Heritage olive trees for landmark spaces</h1>
-          <p class="ph-hero-lead">Ancient olives, sculptural palms and rare specimen trees — selected, acclimatised and documented at our 1.5 million sq ft nursery in Abu Dhabi.</p>
+          <span class="ph-eyebrow">Pheladelfia Agricultural · Premium online store</span>
+          <h1 class="ph-hero-title">Premium plants &amp; specimen trees, online</h1>
+          <p class="ph-hero-lead">Shop specimen trees, palms and plants from our 1.5 million sq ft nursery in Abu Dhabi — sizes and prices listed, delivered across the UAE.</p>
           <div class="ph-hero-actions">
-            <a class="ph-btn" href="{{ ph_url_rare_trees }}">Explore signature trees</a>
+            <a class="ph-btn" href="/all-collections">Shop the collection</a>
             <a class="ph-btn ph-btn-ghost" href="/contact">Request a project quote</a>
           </div>
         </div>
