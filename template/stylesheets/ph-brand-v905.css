@@ -142,3 +142,19 @@ html[dir=rtl] body.ph-body :is(main h1,main h2,main h3,.ph-hero-title,.ph-displa
 /* Outline buttons: readable on hover (was ivory background with white text). */
 .ph-body .ph-btn-ghost:hover,
 .ph-body .ph-btn-ghost:focus-visible { background:#fff; color:var(--forest); border-color:#fff; }
+
+/* V9.2.1: taller desktop hero so longer copy clears the menu; header weight and account buttons. */
+@media(min-width:981px) {
+  .ph-body .ph-hero-slider { height:clamp(760px,100vh,880px); }
+}
+@media(min-width:1101px) {
+  .ph-body .ph-header :is(.ph-nav-list > li > a,.ph-auth-btn,.ph-lang,.ph-account-link) { font-weight:500; }
+}
+.ph-body .ph-header .ph-auth-btn { border-radius:999px; padding:8px 16px; border:1px solid transparent; transition:background .2s ease,color .2s ease,border-color .2s ease; }
+.ph-body .ph-header .ph-auth-register { border-color:currentColor; }
+/* Transparent home header: hover stays readable (was a light sage fill under white text). */
+.ph-body.is-home > .ph-header .ph-account-link:hover,
+.ph-body.is-home > .ph-header .ph-auth-btn:hover { background:rgba(255,255,255,.16); color:#fff; }
+.ph-body.is-home > .ph-header .ph-auth-register:hover { background:#fff; color:var(--forest); border-color:#fff; }
+.ph-body.is-home > .ph-header:is(.is-solid,:has(.ph-drop:hover),:has(.ph-drop:focus-within),:has(.ph-account-menu[open]),:has(.is-search-open)) :is(.ph-account-link,.ph-auth-btn):hover { background:var(--sage); color:var(--forest-deep); }
+.ph-body.is-home > .ph-header:is(.is-solid,:has(.ph-drop:hover),:has(.ph-drop:focus-within),:has(.ph-account-menu[open]),:has(.is-search-open)) .ph-auth-register:hover { background:var(--forest); color:#fff; border-color:var(--forest); }
