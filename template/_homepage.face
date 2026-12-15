@@ -17,7 +17,7 @@
       </div>
     </article>
     <article class="ph-hero-slide">
-      <div class="ph-hero-media"><img src="{{ ph_img }}/palm-nursery-rows-hd.jpg" alt="Rows of mature palms at the Pheladelfia nursery in Abu Dhabi" width="1672" height="941"></div>
+      <div class="ph-hero-media"><img src="{{ ph_img }}/palm-nursery-rows-hq.jpg" alt="Rows of mature palms at the Pheladelfia nursery in Abu Dhabi" width="1672" height="941"></div>
       <div class="ph-hero-overlay" aria-hidden="true"></div>
       <div class="ph-wrap">
         <div class="ph-hero-copy">
@@ -32,7 +32,7 @@
       </div>
     </article>
     <article class="ph-hero-slide">
-      <div class="ph-hero-media"><img src="{{ ph_img }}/ghaf-tree-hd.jpg" alt="Native Ghaf tree" width="1672" height="941"></div>
+      <div class="ph-hero-media"><img src="{{ ph_img }}/ghaf-tree-hq.jpg" alt="Native Ghaf tree" width="1672" height="941"></div>
       <div class="ph-hero-overlay" aria-hidden="true"></div>
       <div class="ph-wrap">
         <div class="ph-hero-copy">
@@ -46,7 +46,7 @@
       </div>
     </article>
     <article class="ph-hero-slide">
-      <div class="ph-hero-media"><img src="{{ ph_img }}/indoor-plants-hd.jpg" alt="Indoor ornamental plants" width="1672" height="941"></div>
+      <div class="ph-hero-media"><img src="{{ ph_img }}/indoor-plants-hq.jpg" alt="Indoor ornamental plants" width="1672" height="941"></div>
       <div class="ph-hero-overlay" aria-hidden="true"></div>
       <div class="ph-wrap">
         <div class="ph-hero-copy">
@@ -60,7 +60,7 @@
       </div>
     </article>
     <article class="ph-hero-slide">
-      <div class="ph-hero-media"><img src="{{ ph_img }}/cacti-succulents-hd.jpg" alt="Giant cacti and succulents at the Pheladelfia nursery" width="1672" height="941"></div>
+      <div class="ph-hero-media"><img src="{{ ph_img }}/cacti-succulents-hq.jpg" alt="Giant cacti and succulents at the Pheladelfia nursery" width="1672" height="941"></div>
       <div class="ph-hero-overlay" aria-hidden="true"></div>
       <div class="ph-wrap">
         <div class="ph-hero-copy">
@@ -112,46 +112,38 @@
     <div class="ph-sec-head ph-sec-head-center">
       <span class="ph-eyebrow">Shop by category</span>
     </div>
-    <div class="ph-arch-grid">
-      <a class="ph-arch-card" href="{{ ph_url_palm_trees }}">
-        <span class="ph-arch-frame" aria-hidden="true"></span>
-        <span class="ph-arch-img"><img src="/ph-cat-palm-trees.jpg" alt="" width="360" height="360" loading="lazy"></span>
-        <span class="ph-arch-name">Palms</span>
+    <div class="ph-bento" data-ph-cat-links>
+      <a class="ph-bento-tile ph-bento-xl" href="{{ ph_url_palm_trees }}">
+        <img src="{{ ph_img }}/palm-nursery-rows-hq.jpg" alt="" loading="lazy">
+        <span class="ph-bento-cap"><span class="ph-bento-name">Palms</span><span class="ph-bento-cta">Shop now</span></span>
       </a>
-      <a class="ph-arch-card" href="{{ ph_url_trees }}">
-        <span class="ph-arch-frame" aria-hidden="true"></span>
-        <span class="ph-arch-img"><img src="/ph-cat-trees.jpg" alt="" width="360" height="360" loading="lazy"></span>
-        <span class="ph-arch-name">Trees</span>
+      <a class="ph-bento-tile" href="{{ ph_url_trees }}">
+        <img src="/ph-cat-trees.jpg" alt="" loading="lazy">
+        <span class="ph-bento-cap"><span class="ph-bento-name">Trees</span><span class="ph-bento-cta">Shop now</span></span>
       </a>
-      <a class="ph-arch-card" href="{{ ph_url_rare_trees }}">
-        <span class="ph-arch-frame" aria-hidden="true"></span>
-        <span class="ph-arch-img"><img src="/ph-cat-rare-ancient-trees.jpg" alt="" width="360" height="360" loading="lazy"></span>
-        <span class="ph-arch-name">Rare &amp; Ancient</span>
+      <a class="ph-bento-tile" href="{{ ph_url_rare_trees }}">
+        <img src="/ph-cat-rare-ancient-trees.jpg" alt="" loading="lazy">
+        <span class="ph-bento-cap"><span class="ph-bento-name">Rare &amp; Ancient</span><span class="ph-bento-cta">Shop now</span></span>
       </a>
-      <a class="ph-arch-card" href="{{ ph_url_cacti }}">
-        <span class="ph-arch-frame" aria-hidden="true"></span>
-        <span class="ph-arch-img"><img src="/ph-cat-cacti-succulents.jpg" alt="" width="360" height="360" loading="lazy"></span>
-        <span class="ph-arch-name">Cacti &amp; Succulents</span>
+      <a class="ph-bento-tile" href="{{ ph_url_cacti }}">
+        <img src="/ph-cat-cacti-succulents.jpg" alt="" loading="lazy">
+        <span class="ph-bento-cap"><span class="ph-bento-name">Cacti &amp; Succulents</span><span class="ph-bento-cta">Shop now</span></span>
       </a>
-      <a class="ph-arch-card" href="{{ ph_url_shrubs }}">
-        <span class="ph-arch-frame" aria-hidden="true"></span>
-        <span class="ph-arch-img"><img src="{{ ph_img }}/bougainvillea.jpg" alt="" width="360" height="360" loading="lazy"></span>
-        <span class="ph-arch-name">Shrubs</span>
+      <a class="ph-bento-tile" href="{{ ph_url_shrubs }}">
+        <img src="{{ ph_img }}/bougainvillea.jpg" alt="" loading="lazy">
+        <span class="ph-bento-cap"><span class="ph-bento-name">Shrubs</span><span class="ph-bento-cta">Shop now</span></span>
       </a>
-      <a class="ph-arch-card" href="{{ ph_url_indoor }}">
-        <span class="ph-arch-frame" aria-hidden="true"></span>
-        <span class="ph-arch-img"><img src="/ph-cat-indoor-ornamentals.jpg" alt="" width="360" height="360" loading="lazy"></span>
-        <span class="ph-arch-name">Indoor plants</span>
+      <a class="ph-bento-tile" href="{{ ph_url_indoor }}">
+        <img src="/ph-cat-indoor-ornamentals.jpg" alt="" loading="lazy">
+        <span class="ph-bento-cap"><span class="ph-bento-name">Indoor plants</span><span class="ph-bento-cta">Shop now</span></span>
       </a>
-      <a class="ph-arch-card" href="{{ ph_url_art }}">
-        <span class="ph-arch-frame" aria-hidden="true"></span>
-        <span class="ph-arch-img"><img src="{{ ph_img }}/Sculpture.webp" alt="" width="360" height="360" loading="lazy"></span>
-        <span class="ph-arch-name">Sculptures</span>
+      <a class="ph-bento-tile ph-bento-wide" href="{{ ph_url_art }}">
+        <img src="{{ ph_img }}/Sculpture.webp" alt="" loading="lazy">
+        <span class="ph-bento-cap"><span class="ph-bento-name">Sculptures</span><span class="ph-bento-cta">Shop now</span></span>
       </a>
-      <a class="ph-arch-card" href="{{ ph_url_fertilizers }}">
-        <span class="ph-arch-frame" aria-hidden="true"></span>
-        <span class="ph-arch-img"><img src="{{ ph_img }}/planters.jpg" alt="" width="360" height="360" loading="lazy"></span>
-        <span class="ph-arch-name">Garden supplies</span>
+      <a class="ph-bento-tile" href="{{ ph_url_fertilizers }}">
+        <img src="{{ ph_img }}/planters.jpg" alt="" loading="lazy">
+        <span class="ph-bento-cap"><span class="ph-bento-name">Garden supplies</span><span class="ph-bento-cta">Shop now</span></span>
       </a>
     </div>
     <p class="ph-cat-more"><a class="ph-text-link" href="/all-collections">All collections &amp; garden supplies <span aria-hidden="true">→</span></a></p>
