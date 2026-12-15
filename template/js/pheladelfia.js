@@ -81,7 +81,7 @@
       requests = 0;
     var queue = Array.from(
       document.querySelectorAll(
-        '.ph-cat-grid a[href*="/categories/"], .ph-arch-grid a[href*="/categories/"]',
+        '.ph-cat-grid a[href*="/categories/"], .ph-arch-grid a[href*="/categories/"], [data-ph-cat-links] a[href*="/categories/"]',
       ),
     ).map(function (link) {
       return link.href;
