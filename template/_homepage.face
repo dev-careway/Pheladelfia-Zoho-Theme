@@ -111,8 +111,6 @@
   <div class="ph-wrap">
     <div class="ph-sec-head ph-sec-head-center">
       <span class="ph-eyebrow">Shop by category</span>
-      <h2 class="ph-sec-title">Everything for design-led planting</h2>
-      <p class="ph-sec-sub">Browse our nursery by plant type — every item grown or selected for the UAE climate.</p>
     </div>
     <div class="ph-arch-grid">
       <a class="ph-arch-card" href="{{ ph_url_palm_trees }}">
