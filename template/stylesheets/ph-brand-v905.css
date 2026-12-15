@@ -845,3 +845,83 @@ html[dir=rtl] .ph-body .ph-section:has(.ph-circles) .ph-sec-head .ph-eyebrow { f
   .ph-body .ph-section:has(.ph-circles) .ph-sec-head .ph-eyebrow::before,
   .ph-body .ph-section:has(.ph-circles) .ph-sec-head .ph-eyebrow::after { width:40px; }
 }
+
+/* V9.7.2: mobile fixes — grid columns may shrink (no sideways scroll in About/Visit or product pages),
+   product thumbnails scroll inside their row, entrance animations never widen the page. */
+.ph-body .ph-aboutx-grid > *,
+.ph-body .ph-visit2-grid > *,
+.ph-body .ph-product-detail > * { min-width:0; }
+.ph-body .ph-thumbs { overflow-x:auto; scrollbar-width:none; }
+.ph-body .ph-thumbs::-webkit-scrollbar { display:none; }
+.ph-body .ph-main { overflow-x:clip; }
+
+/* V9.7.2: sign-in, register and password pages — photo-led brand panel (real nursery photo, real logo,
+   no slogan or tick list), plain form on ivory, site fonts; site footer hidden on these focused pages. */
+html#pha.pha-auth body { background:#FAF9F5 !important; font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,"Segoe UI",sans-serif !important; }
+html#pha.pha-auth[dir=rtl] body,
+html#pha.pha-auth[dir=rtl] body *:not(svg):not(path):not(circle) { font-family:"IBM Plex Sans Arabic","Tajawal","Segoe UI",sans-serif !important; }
+html#pha.pha-auth .ph-footer { display:none !important; }
+html#pha.pha-auth .pha-brand {
+  background:#10281C url("/images/olive-heritage-tree.jpg") center 40%/cover no-repeat !important;
+  overflow:hidden;
+}
+html#pha.pha-auth .pha-brand::before {
+  content:"" !important; position:absolute !important; inset:0 !important; z-index:0 !important; pointer-events:none;
+  background:linear-gradient(180deg,rgba(10,26,18,.55) 0%,rgba(10,26,18,.1) 30%,rgba(10,26,18,.25) 55%,rgba(10,26,18,.9) 100%) !important;
+}
+html#pha.pha-auth .pha-brand::after { display:none !important; }
+html#pha.pha-auth .pha-brand > * { position:relative; z-index:1; }
+html#pha.pha-auth .pha-brand-top {
+  display:block !important; width:150px; height:64px;
+  background:url("/images/logo-mark-white.png") left center/contain no-repeat !important;
+}
+html#pha.pha-auth[dir=rtl] .pha-brand-top { background-position:right center !important; }
+html#pha.pha-auth .pha-brand-top .pha-word { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+html#pha.pha-auth .pha-brand-body { margin-top:auto !important; }
+html#pha.pha-auth .pha-brand-title,
+html#pha.pha-auth .pha-points { display:none !important; }
+html#pha.pha-auth .pha-brand-kicker { color:#E9D889 !important; font-size:12px !important; font-weight:600 !important; letter-spacing:.2em !important; margin:0 0 10px !important; }
+html#pha.pha-auth .pha-brand-copy { color:rgba(250,249,245,.88) !important; font-size:15px !important; line-height:1.7 !important; max-width:38ch; margin:0 !important; }
+html#pha.pha-auth .pha-brand-foot { color:rgba(250,249,245,.6) !important; border-top:1px solid rgba(250,249,245,.18) !important; }
+html#pha.pha-auth .ph-portal-box {
+  background:#fff !important; border:1px solid #E6E0D0 !important; border-radius:12px !important;
+  box-shadow:0 1px 2px rgba(16,40,28,.04) !important;
+}
+html#pha.pha-auth .pha-kicker { color:#8E6F2A !important; font-size:12px !important; font-weight:600 !important; letter-spacing:.18em !important; }
+html#pha.pha-auth .pha-title {
+  font-family:"Playfair Display",Georgia,serif !important; font-weight:500 !important; font-size:32px !important;
+  line-height:1.15 !important; color:#183D2B !important; letter-spacing:0 !important;
+}
+html#pha.pha-auth[dir=rtl] .pha-title { font-family:"El Messiri","IBM Plex Sans Arabic",serif !important; }
+html#pha.pha-auth .pha-copy { color:#55635B !important; font-size:14.5px !important; line-height:1.65 !important; }
+html#pha.pha-auth .ph-portal-box input[type=text],
+html#pha.pha-auth .ph-portal-box input[type=email],
+html#pha.pha-auth .ph-portal-box input[type=password],
+html#pha.pha-auth .ph-portal-box input[type=tel],
+html#pha.pha-auth .ph-portal-box select {
+  border:1px solid #D9D3C3 !important; border-radius:8px !important; background:#FDFCF9 !important; box-shadow:none !important;
+}
+html#pha.pha-auth .ph-portal-box input:focus,
+html#pha.pha-auth .ph-portal-box select:focus { border-color:#183D2B !important; box-shadow:0 0 0 3px rgba(24,61,43,.12) !important; outline:none !important; background:#fff !important; }
+html#pha.pha-auth .ph-portal-box button[class*=button],
+html#pha.pha-auth .ph-portal-box input[type=submit] {
+  background:#183D2B !important; color:#FAF9F5 !important; border:0 !important; border-radius:8px !important;
+  box-shadow:none !important; background-image:none !important; font-weight:600 !important; letter-spacing:.02em !important;
+}
+html#pha.pha-auth .ph-portal-box button[class*=button]:hover,
+html#pha.pha-auth .ph-portal-box input[type=submit]:hover { background:#0F2A1E !important; }
+html#pha.pha-auth .ph-portal-box a { color:#183D2B !important; text-decoration-color:#C9A24A !important; }
+@media(max-width:900px) {
+  html#pha.pha-auth .pha-brand { position:relative !important; min-height:240px !important; background-position:center 35% !important; }
+  html#pha.pha-auth .pha-brand-top { width:120px; height:52px; }
+  html#pha.pha-auth .pha-brand-copy { font-size:14px !important; }
+  html#pha.pha-auth .pha-brand-foot { display:none !important; }
+  html#pha.pha-auth .ph-portal-box { border-radius:0 !important; border-width:1px 0 0 !important; }
+  html#pha.pha-auth .pha-title { font-size:28px !important; }
+}
+@media(max-width:900px) {
+  html#pha.pha-auth .pha-brand { display:flex !important; flex-direction:column !important; justify-content:space-between !important; align-items:stretch !important; min-height:210px !important; padding:18px 20px 20px !important; gap:12px !important; }
+  html#pha.pha-auth .pha-brand::before { background:linear-gradient(180deg,rgba(10,26,18,.55) 0%,rgba(10,26,18,.2) 40%,rgba(10,26,18,.85) 100%) !important; }
+  html#pha.pha-auth .pha-brand-copy { display:none !important; }
+  html#pha.pha-auth .pha-brand-kicker { margin:0 !important; }
+}
