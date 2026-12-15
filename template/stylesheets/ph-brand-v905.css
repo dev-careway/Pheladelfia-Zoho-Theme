@@ -188,12 +188,12 @@ html[dir=rtl] body.ph-body :is(main h1,main h2,main h3,.ph-hero-title,.ph-displa
   .ph-body.is-home > .ph-header .ph-header-top .ph-logo::after { left:16px; right:16px; bottom:5px; }
 }
 
-/* V9.3.1: white top bar that joins the white logo tab; turns back to forest green on hover. */
-.ph-body .ph-topbar { background:#fff; color:var(--forest); transition:background .25s ease,color .25s ease; }
+/* V9.3.2: white top bar that joins the white logo tab; turns forest green once the page scrolls (header stuck). */
+.ph-body .ph-topbar { background:#fff; color:var(--forest); transition:background .3s ease,color .3s ease; }
 .ph-body .ph-topbar a { color:var(--forest); }
-.ph-body .ph-topbar svg { color:var(--gold-deep); }
+.ph-body .ph-topbar svg { color:var(--gold-deep); transition:color .3s ease; }
 .ph-body .ph-topbar-contact > span + span { border-inline-start-color:rgba(24,61,43,.18); }
-.ph-body .ph-topbar:hover { background:var(--forest); color:#fff; }
-.ph-body .ph-topbar:hover a { color:#fff; }
-.ph-body .ph-topbar:hover svg { color:var(--gold-light); }
-.ph-body .ph-topbar:hover .ph-topbar-contact > span + span { border-inline-start-color:rgba(250,248,243,.28); }
+.ph-body .ph-header.is-stuck .ph-topbar { background:var(--forest); color:#fff; }
+.ph-body .ph-header.is-stuck .ph-topbar a { color:#fff; }
+.ph-body .ph-header.is-stuck .ph-topbar svg { color:var(--gold-light); }
+.ph-body .ph-header.is-stuck .ph-topbar-contact > span + span { border-inline-start-color:rgba(250,248,243,.28); }
