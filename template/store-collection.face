@@ -11,18 +11,25 @@
     {% if collection.description %}<div class="ph-lead">{{ collection.description }}</div>{% endif %}
   </div>
 </section>
-<section class="ph-store">
+<section class="ph-store ph-catalog">
   <div class="ph-wrap">
+    {% assign ph_sort_options = collection.sort_by_options %}
+    {% include "_catalog-tools" %}
+    <div class="ph-catalog-layout">
+      <aside class="ph-filter-panel" id="ph-catalog-filters" data-zs-filter-container>{% include "store-product-filters" %}</aside>
+      <div class="ph-catalog-main">
     <div class="ph-product-grid" data-ph-product-grid data-sort-by-products-target>
       {% for product in collection.products %}
-      {% include "store-product-list" %}
+      {% include "store-product-list-view" %}
       {% endfor %}
+      {% include '_store-pagination' %}
     </div>
-    {% include '_store-pagination' %}
     {% if no_products_message %}
-    <p class="ph-lead">{{ no_products_message }}</p>
+    <p class="ph-lead" data-ph-initial-empty>{{ no_products_message }}</p>
     <p><a class="ph-btn" href="/all-collections">All collections</a></p>
     {% endif %}
+      </div>
+    </div>
   </div>
 </section>
 {% endblock %}

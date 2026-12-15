@@ -1,17 +1,93 @@
-<!-- ===== Hero (static) ===== -->
-<section class="ph-hero ph-hero-static" id="top">
-  <div class="ph-hero-media"><img src="{{ ph_img }}/palm-nursery-rows.jpg" alt="Rows of mature palms at the Pheladelfia nursery in Abu Dhabi" width="1600" height="1067" fetchpriority="high"></div>
-  <div class="ph-hero-overlay" aria-hidden="true"></div>
-  <div class="ph-wrap">
-    <div class="ph-hero-copy">
-      <span class="ph-eyebrow ph-anim ph-anim-1">Pheladelfia Agricultural LLC · Est. 2004</span>
-      <h1 class="ph-hero-title ph-anim ph-anim-2">Plants, palms &amp; trees for your space</h1>
-      <p class="ph-hero-lead ph-anim ph-anim-3">Browse our nursery's palms, specimen trees, indoor plants and garden supplies — grown and sourced for the UAE, with prices and sizes listed online.</p>
-      <div class="ph-hero-actions ph-anim ph-anim-4">
-        <a class="ph-btn" href="/all-collections">Shop plants</a>
-        <a class="ph-btn ph-btn-ghost" href="{{ ph_url_palm_trees }}">Explore palms</a>
+<!-- ===== Hero ===== -->
+<section class="ph-hero ph-hero-slider" id="top" data-ph-slider tabindex="0" aria-roledescription="carousel" aria-label="Featured plants">
+  <div class="ph-hero-slides">
+    <article class="ph-hero-slide is-active">
+      <div class="ph-hero-media"><img src="{{ ph_img }}/palm-nursery-rows.jpg" alt="Rows of mature palms at the Pheladelfia nursery in Abu Dhabi" width="1600" height="1067" fetchpriority="high"></div>
+      <div class="ph-hero-overlay" aria-hidden="true"></div>
+      <div class="ph-wrap">
+        <div class="ph-hero-copy">
+          <span class="ph-eyebrow">Pheladelfia Agricultural LLC · Est. 2004</span>
+          <h1 class="ph-hero-title">Plants, palms &amp; trees for your space</h1>
+          <p class="ph-hero-lead">Browse palms, specimen trees, indoor plants and garden supplies — grown and sourced for the UAE, with prices and sizes listed online.</p>
+          <div class="ph-hero-actions">
+            <a class="ph-btn" href="/all-collections">Shop plants</a>
+            <a class="ph-btn ph-btn-ghost" href="{{ ph_url_palm_trees }}">Explore palms</a>
+          </div>
+        </div>
       </div>
-    </div>
+    </article>
+    <article class="ph-hero-slide">
+      <div class="ph-hero-media"><img src="{{ ph_img }}/ghaf-tree.jpg" alt="Native Ghaf tree" width="1600" height="1067"></div>
+      <div class="ph-hero-overlay" aria-hidden="true"></div>
+      <div class="ph-wrap">
+        <div class="ph-hero-copy">
+          <span class="ph-eyebrow">Shade &amp; native trees</span>
+          <h2 class="ph-hero-title">Trees chosen for the Emirates</h2>
+          <p class="ph-hero-lead">Shade, native and specimen trees, with sizes and prices listed before you order.</p>
+          <div class="ph-hero-actions">
+            <a class="ph-btn" href="{{ ph_url_trees }}">Shop trees</a>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="ph-hero-slide">
+      <div class="ph-hero-media"><img src="{{ ph_img }}/indoor-plants.jpg" alt="Indoor ornamental plants" width="1600" height="1067"></div>
+      <div class="ph-hero-overlay" aria-hidden="true"></div>
+      <div class="ph-wrap">
+        <div class="ph-hero-copy">
+          <span class="ph-eyebrow">Homes, offices &amp; hotels</span>
+          <h2 class="ph-hero-title">Indoor plants, ready to place</h2>
+          <p class="ph-hero-lead">Ornamental plants selected for interiors across the UAE.</p>
+          <div class="ph-hero-actions">
+            <a class="ph-btn" href="{{ ph_url_indoor }}">Shop indoor plants</a>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="ph-hero-slide">
+      <div class="ph-hero-media"><img src="{{ ph_img }}/cacti-succulents.jpeg" alt="Giant cacti and succulents at the Pheladelfia nursery" width="1264" height="848"></div>
+      <div class="ph-hero-overlay" aria-hidden="true"></div>
+      <div class="ph-wrap">
+        <div class="ph-hero-copy">
+          <span class="ph-eyebrow">Desert-ready planting</span>
+          <h2 class="ph-hero-title">Cacti &amp; succulents for the heat</h2>
+          <p class="ph-hero-lead">Giant cacti, succulents and Yucca rostrata grown at our nursery.</p>
+          <div class="ph-hero-actions">
+            <a class="ph-btn" href="{{ ph_url_cacti }}">Shop cacti</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="ph-hero-controls">
+    <button type="button" class="ph-hero-arrow" data-ph-slide-prev aria-label="Previous slide"><svg data-ph-icon-prev width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div class="ph-hero-dots" data-ph-dots></div>
+    <button type="button" class="ph-hero-arrow" data-ph-slide-next aria-label="Next slide"><svg data-ph-icon-next width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button type="button" class="ph-hero-arrow" data-ph-slide-toggle aria-label="Pause slideshow"><svg data-ph-icon-pause width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg><svg data-ph-icon-play width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5v14l11-7z"/></svg></button>
+    <p class="ph-sr-only" data-ph-slide-status aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="ph-trustbar" aria-label="Why Pheladelfia">
+  <div class="ph-wrap">
+    <ul class="ph-trust-grid">
+      <li class="ph-trust-item">
+        <span class="ph-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v8H3z"/><path d="M14 10h4l3 3v2h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg></span>
+        <span><span class="ph-trust-label">Delivered across the UAE</span><span class="ph-trust-sub">From our nurseries to your site</span></span>
+      </li>
+      <li class="ph-trust-item">
+        <span class="ph-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18"/><path d="M7 7.5c0-1.5 2-2.5 5-2.5s5 1 5 2.5-2 2.5-5 2.5-5 1-5 2.5 2 2.5 5 2.5 5-1 5-2.5"/></svg></span>
+        <span><span class="ph-trust-label">Prices excluding 5% VAT</span><span class="ph-trust-sub">Listed in AED before you order</span></span>
+      </li>
+      <li class="ph-trust-item">
+        <span class="ph-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21c-4-3-7-6-7-10a7 7 0 1 1 14 0c0 4-3 7-7 10z"/><circle cx="12" cy="10" r="2.2"/></svg></span>
+        <span><span class="ph-trust-label">Growing since 2004</span><span class="ph-trust-sub">Palms and trees for the Emirates</span></span>
+      </li>
+      <li class="ph-trust-item">
+        <span class="ph-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg></span>
+        <span><span class="ph-trust-label">Landscape supply</span><span class="ph-trust-sub">For contractors and projects</span></span>
+      </li>
+    </ul>
   </div>
 </section>
 

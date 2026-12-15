@@ -34,11 +34,16 @@ if [ -d "$I18N_DIR" ]; then
   } > "$I18N_OUT"
 fi
 
+# Check every shipped script, including the generated language bundle.
+for f in "$ROOT"/template/js/*.js; do
+  node --check "$f"
+done
+
 ARCHIVE="$ROOT/Pheladelfia-Nursery-V${VERSION}-Upload.zip"
 rm -f "$ARCHIVE"
 (
   cd "$ROOT"
-  zip -qr "$ARCHIVE" template
+  zip -qr "$ARCHIVE" template -x "*/.DS_Store" "*/__MACOSX/*"
 )
 unzip -t "$ARCHIVE" >/dev/null
 printf 'Created and verified: %s\n' "$ARCHIVE"

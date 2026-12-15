@@ -51,16 +51,14 @@
     {% if product.short_description %}<div class="ph-lead ph-qv-desc">{{ product.short_description }}</div>{% endif %}
     {% if product.variants %}
     <div class="ph-variant-fields">
-      <p class="ph-field-label">Size</p>
-      <div class="ph-size-chips" data-ph-qv-chips>
+      <label class="ph-field-label" for="ph-qv-size-{{ product.product_id }}">Size</label>
+      <select class="ph-select ph-qv-size" id="ph-qv-size-{{ product.product_id }}" data-ph-qv-size>
         {% for variant in product.variants %}
-        <button type="button" class="ph-size-chip{% if variant.is_out_of_stock || variant.hide_add_to_cart || variant.is_available_for_purchase == false %} is-oos{% endif %}"
-          data-ph-qv-chip data-ph-qv-variant="{{ variant.variant_id }}"
-          data-ph-qv-chip-price="{{ variant.selling_price }}"
-          {% if variant.is_out_of_stock || variant.hide_add_to_cart || variant.is_available_for_purchase == false %}data-ph-qv-oos="1" disabled{% endif %}
-          aria-pressed="false">{% for option in variant.options %}{{ option.value }}{% if forloop.last && variant.sku %} · {{ variant.sku }}{% endif %}{% endfor %}</button>
+        {% assign qv_oos = false %}
+        {% if variant.is_out_of_stock || variant.hide_add_to_cart || variant.is_available_for_purchase == false %}{% assign qv_oos = true %}{% endif %}
+        <option value="{{ variant.variant_id }}" data-ph-qv-price="{{ variant.selling_price }}"{% if qv_oos %} disabled data-ph-qv-oos="1"{% endif %}>{% for option in variant.options %}{{ option.value }}{% if forloop.last == false %} · {% endif %}{% endfor %} — {{ currency.symbol }}{{ variant.selling_price }}{% if qv_oos %} — Out of stock{% endif %}</option>
         {% endfor %}
-      </div>
+      </select>
     </div>
     {% endif %}
     <div class="ph-qv-actions">

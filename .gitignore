@@ -8,3 +8,8 @@ form-endpoint/submissions.log
 # macOS
 .DS_Store
 template/js/ph-i18n.js
+
+# Generated layout previews (not part of the Zoho upload)
+.preview/
+.preview-data/
+__pycache__/

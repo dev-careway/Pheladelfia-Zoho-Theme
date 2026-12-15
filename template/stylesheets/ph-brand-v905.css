@@ -1,0 +1,77 @@
+/* Brand release V9.0.5. A new filename bypasses Zoho's cached ?v=-1 assets.
+   Keep these rules after ph-storefront.css, including older cached copies. */
+.ph-body .ph-header-top {
+  min-height:112px;
+  padding-block:14px;
+  gap:16px;
+}
+.ph-body .ph-header :is(.ph-nav-list > li > a,.ph-auth-btn,.ph-lang) {
+  font-family:"Poppins", var(--font-sans);
+  font-weight:400;
+}
+.ph-body .ph-header .ph-nav-list > li > a { font-size:16px; }
+.ph-body .ph-header .ph-icon-btn svg { color:inherit; stroke:currentColor; }
+.ph-body .ph-header-top .ph-logo {
+  gap:12px;
+  direction:ltr;
+}
+.ph-body .ph-header-top .ph-logo img.ph-store-logo {
+  display:block;
+  flex:none;
+  width:auto;
+  height:80px;
+  max-width:148px;
+  object-fit:contain;
+}
+/* Preserve the lettering inside AGRI instead of flattening it into a white bar. */
+.ph-body.is-home > .ph-header .ph-store-logo {
+  filter:grayscale(1) invert(1) brightness(1.15);
+}
+.ph-body .ph-header-top .ph-logo-sub {
+  display:flex;
+  gap:0;
+  white-space:nowrap;
+}
+.ph-body .ph-header-top .ph-logo-sub b {
+  font-family:"Poppins", var(--font-sans);
+  font-size:30px;
+  font-weight:400;
+  line-height:1.2;
+  letter-spacing:-1px;
+  text-transform:lowercase;
+}
+.ph-body .ph-header-top .ph-logo-sub span {
+  font-family:"Poppins", var(--font-sans);
+  font-size:12px;
+  font-weight:400;
+  line-height:1.5;
+  letter-spacing:0;
+  text-transform:lowercase;
+  text-align:center;
+}
+html:lang(ar) .ph-body .ph-header-top .ph-logo-sub b {
+  font-family:var(--font-arabic);
+  font-weight:500;
+  letter-spacing:0;
+}
+@media(min-width:981px) and (max-width:1100px) {
+  .ph-body .ph-header .ph-nav-list > li > a { font-size:14px; }
+}
+@media(max-width:980px) {
+  .ph-body .ph-header-top { min-height:92px; padding-block:10px; gap:8px; }
+  .ph-body .ph-header-top .ph-logo { gap:10px; }
+  .ph-body .ph-header-top .ph-logo img.ph-store-logo { height:64px; max-width:110px; }
+  .ph-body .ph-header-top .ph-logo-sub b { font-size:26px; letter-spacing:-.8px; }
+  .ph-body .ph-header-top .ph-logo-sub span { font-size:10px; }
+}
+@media(max-width:640px) {
+  .ph-body .ph-header-top { grid-template-columns:44px minmax(0,1fr) auto; min-height:84px; }
+  .ph-body .ph-header-top .ph-logo { gap:8px; }
+  .ph-body .ph-header-top .ph-logo img.ph-store-logo { height:44px; max-width:74px; }
+  .ph-body .ph-header-top .ph-logo-sub b { font-size:21px; letter-spacing:-.7px; }
+  .ph-body .ph-header-top .ph-logo-sub span { font-size:8px; }
+}
+@media(max-width:380px) {
+  .ph-body .ph-header-top .ph-logo img.ph-store-logo { height:60px; max-width:100px; }
+  .ph-body .ph-header-top .ph-logo-sub { display:none; }
+}

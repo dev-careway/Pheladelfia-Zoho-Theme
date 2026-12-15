@@ -11,7 +11,7 @@
     {% if category.description %}<div class="ph-lead">{{ category.description }}</div>{% endif %}
   </div>
 </section>
-<section class="ph-store">
+<section class="ph-store ph-catalog">
   <div class="ph-wrap">
     {% if category.sub_categories %}
     <div class="ph-cat-group" data-ph-subcats>
@@ -36,18 +36,23 @@
       </div>
     </div>
     {% endif %}
-    <div class="ph-catalog-main">
+    {% assign ph_sort_options = category.sort_by_options %}
+    {% include "_catalog-tools" %}
+    <div class="ph-catalog-layout">
+      <aside class="ph-filter-panel" id="ph-catalog-filters" data-zs-filter-container>{% include "store-product-filters" %}</aside>
+      <div class="ph-catalog-main">
       <div class="ph-product-grid" data-ph-product-grid data-sort-by-products-target>
         {% for product in category.products %}
-        {% include "store-product-list" %}
+        {% include "store-product-list-view" %}
         {% endfor %}
+        {% include '_store-pagination' %}
       </div>
-      {% include '_store-pagination' %}
       {% if no_products_message %}
-      <p class="ph-lead">{{ no_products_message }}</p>
+      <p class="ph-lead" data-ph-initial-empty>{{ no_products_message }}</p>
       <p><a class="ph-btn" href="/all-collections">All collections</a></p>
       {% endif %}
       <p class="ph-copy" style="margin-top:32px;"><a class="ph-text-link" href="/all-collections">All collections <span aria-hidden="true">→</span></a></p>
+    </div>
     </div>
   </div>
 </section>

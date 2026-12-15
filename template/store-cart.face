@@ -1,7 +1,7 @@
 {% extends "_theme" %}
 {% block content %}
 <div class="phx-shell phx-cart">
-{% include "_purchase-header" %}
+
 <section class="phx-main">
   <header class="phx-title"><h1>Your cart</h1></header>
   {% assign ph_cart_count = cart.items | size %}
@@ -34,6 +34,6 @@
   <div data-save-for-later-alert-update="theme-save-for-later-alert-update" role="status" aria-live="polite"></div>
   <div data-zs-cross-sell-products></div>
 </section>
-{% include "_purchase-footer" %}
+
 </div>
 {% endblock %}

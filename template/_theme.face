@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <script>window.zs_site_resource_path = window.zs_site_resource_path || "";</script>
-  <meta name="ph-theme-build" content="pheladelfia-20261126-v876">
+  <meta name="ph-theme-build" content="pheladelfia-20261215-v905">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script id="ph-language-bootstrap">(function(){
     try{
@@ -54,8 +54,17 @@
       ["Dashboard", "/account/profile"],
       ["My orders", "/account/orders"],
       ["My addresses", "/account/address"],
-      ["Sign out", "/account/logout"]
+      ["Sign out", "/signout"]
     ];
+    function logoutUrl() {
+      return "/signout?logout=true&serviceurl=" + encodeURIComponent(window.location.origin + "/");
+    }
+    function armLogout(link) {
+      if (!link || link.getAttribute("data-ph-logout-ready") === "1") return;
+      link.setAttribute("data-ph-logout-ready", "1");
+      link.setAttribute("data-portal-logout", "");
+      link.setAttribute("href", logoutUrl());
+    }
     html.classList.add("ph-auth-pending");
 
     function arabic() {
@@ -148,8 +157,19 @@
       portalMenu.forEach(function (item) {
         var li = document.createElement("li");
         var itemLink = document.createElement("a");
-        itemLink.href = item[1];
+        itemLink.href = item[0] === "Sign out" ? logoutUrl() : item[1];
         itemLink.textContent = labelFor(item[0]);
+        if (item[0] === "Sign out") {
+          armLogout(itemLink);
+          itemLink.addEventListener("click", function (event) {
+            var native = document.querySelector("[hidden] [data-portal-logout]");
+            if (!native || native === itemLink) return;
+            event.preventDefault();
+            event.stopPropagation();
+            armLogout(native);
+            native.click();
+          });
+        }
         li.appendChild(itemLink);
         list.appendChild(li);
       });
@@ -280,9 +300,14 @@
       }
     }
 
+    function prepareLogout() {
+      var nodes = document.querySelectorAll("[data-portal-logout]");
+      for (var i = 0; i < nodes.length; i++) armLogout(nodes[i]);
+    }
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", verify, { once: true });
+      document.addEventListener("DOMContentLoaded", function () { prepareLogout(); verify(); }, { once: true });
     } else {
+      prepareLogout();
       verify();
     }
     window.addEventListener("pageshow", function (event) {
@@ -302,7 +327,7 @@
   {% endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <title>{% if page.title %}{{ page.title }}{% else %}Pheladelfia{% endif %}</title>
   {{ page.meta_tags }}
   {% assign ph_head_path = page.url %}
@@ -377,18 +402,16 @@
     </button>
 
     <a class="ph-logo" href="/" aria-label="Pheladelfia home">
-      {% if page.logo.url %}
-      <img class="ph-store-logo" src="{{ page.logo.url }}" alt="Pheladelfia Agricultural">
-      {% else %}
-      <img class="ph-store-logo" src="{{ ph_img }}/logo-mark.png" alt="Pheladelfia Agricultural" onerror="this.style.display='none'">
-      {% endif %}
+      <!-- The compact company mark has no square canvas or duplicated captions. -->
+      <img class="ph-store-logo" src="{{ ph_img }}/logo-mark.png" alt="Pheladelfia Agricultural" data-ph-fallback-src="{% if page.logo.url %}{{ page.logo.url }}{% else %}{{ ph_img }}/logo-full.png{% endif %}" onerror="this.onerror=null;this.src=this.getAttribute('data-ph-fallback-src')">
       <span class="ph-logo-sub">
         <b>Pheladelfia</b>
         <span>Agricultural LLC</span>
       </span>
     </a>
 
-    <form class="ph-search" action="{% if page.search_url %}{{ page.search_url }}{% else %}/search{% endif %}" method="get" role="search">
+    <button class="ph-icon-btn ph-header-search-toggle" type="button" data-ph-search-toggle aria-label="Search" aria-expanded="false" aria-controls="ph-header-search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
+    <form id="ph-header-search" class="ph-search" action="{% if page.search_url %}{{ page.search_url }}{% else %}/search-products{% endif %}" method="get" role="search">
       <input type="search" name="q" placeholder="Search palms, trees, shrubs…" aria-label="Search" autocomplete="off" aria-expanded="false" aria-controls="ph-search-suggest">
       <button type="submit" aria-label="Search">Search</button>
       <div class="ph-suggest" id="ph-search-suggest" data-ph-suggest hidden></div>
@@ -429,7 +452,7 @@
   </div>
 
   <!-- Mobile search -->
-  <form class="ph-search ph-search-mobile" action="{% if page.search_url %}{{ page.search_url }}{% else %}/search{% endif %}" method="get" role="search">
+  <form class="ph-search ph-search-mobile" action="{% if page.search_url %}{{ page.search_url }}{% else %}/search-products{% endif %}" method="get" role="search">
     <input type="search" name="q" placeholder="Search plants, palms, trees…" aria-label="Search" autocomplete="off" aria-expanded="false" aria-controls="ph-mobile-top-suggest">
     <button type="submit" aria-label="Search">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -452,7 +475,18 @@
       <div class="ph-suggest" id="ph-nav-search-suggest" data-ph-suggest hidden></div>
     </form>
     <ul class="ph-nav-list">
-      <li><a href="/all-collections">All plants</a></li>
+      <li class="ph-drop ph-shop-drop">
+        <a href="/all-collections">All plants</a>
+        <button class="ph-submenu-toggle" type="button" aria-label="Plant categories" aria-expanded="false" aria-controls="ph-plant-categories"><span aria-hidden="true">⌄</span></button>
+        <div class="ph-drop-menu ph-mega-menu" id="ph-plant-categories">
+          <a href="{{ ph_url_palm_trees }}">Palm Trees</a><a href="{{ ph_url_trees }}">Trees</a>
+          <a href="{{ ph_url_rare_trees }}">Rare &amp; Ancient Trees</a><a href="{{ ph_url_shrubs }}">Shrubs &amp; Ground Cover</a>
+          <a href="{{ ph_url_indoor }}">Indoor Plants</a><a href="{{ ph_url_cacti }}">Cacti &amp; Succulents</a>
+          <a href="{{ ph_url_climbers }}">Climbers</a><a href="{{ ph_url_artificial }}">Artificial Plants</a>
+          <a href="{{ ph_url_fertilizers }}">Fertilizers &amp; Soil</a><a href="{{ ph_url_seeds }}">Seeds &amp; Planting Stock</a>
+          <a href="{{ ph_url_tools }}">Tools &amp; Equipment</a><a href="/all-collections">All collections</a>
+        </div>
+      </li>
       <li><a href="{{ ph_url_palm_trees }}">Palms</a></li>
       <li><a href="{{ ph_url_trees }}">Trees</a></li>
       <li><a href="{{ ph_url_indoor }}">Indoor plants</a></li>
@@ -460,7 +494,8 @@
       <li><a href="{{ ph_url_fertilizers }}">Garden supplies</a></li>
       <li class="ph-drop">
         <a href="/about">Company</a>
-        <div class="ph-drop-menu">
+        <button class="ph-submenu-toggle" type="button" aria-label="Company menu" aria-expanded="false" aria-controls="ph-company-menu"><span aria-hidden="true">⌄</span></button>
+        <div class="ph-drop-menu" id="ph-company-menu">
           <a href="/about">About Pheladelfia</a>
           <a href="/services">Services</a>
           <a href="/join-us">Join Us</a>
@@ -495,6 +530,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </header>
+    <p class="ph-drawer-feedback" data-ph-drawer-feedback role="status" aria-live="polite" hidden></p>
     <div class="ph-drawer-body" data-ph-drawer-items></div>
     <footer class="ph-drawer-foot" data-ph-drawer-foot hidden>
       <div class="ph-drawer-sub">
@@ -572,6 +608,13 @@
       <a class="ph-social-link" href="{{ ph_social_linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm7 0h3.8v1.5h.1c.5-.95 1.8-1.95 3.7-1.95 4 0 4.7 2.6 4.7 6v5.45h-4v-4.8c0-1.15 0-2.65-1.6-2.65s-1.9 1.25-1.9 2.55v4.9h-4z"/></svg></a>
       <a class="ph-social-link" href="{{ ph_social_x }}" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
     </div>
+    <nav class="ph-footer-legal" aria-label="Policies">
+      <a href="/legal">Legal information</a>
+      <a href="/refunds">Refunds &amp; returns</a>
+      <a href="/privacy">Privacy policy</a>
+      <a href="/terms">Terms of service</a>
+      <a href="/shipping">Shipping</a>
+    </nav>
     <div class="ph-footer-bottom">
       <span>© <span data-ph-year>2026</span> Pheladelfia Agricultural LLC. All rights reserved.</span>
       <span>{{ ph_vat_short }}</span>
@@ -581,7 +624,7 @@
 
 <div hidden aria-hidden="true">
   <div data-portal-loggedout><a data-portal-signin href="/signin">Sign in</a><a data-portal-signup href="/signup">Register</a></div>
-  <div data-portal-loggedin><span data-portal-profile><span data-portal-user-name></span></span><a data-portal-logout href="/account/logout">Sign out</a></div>
+  <div data-portal-loggedin><span data-portal-profile><span data-portal-user-name></span></span><a data-portal-logout href="/signout?logout=true">Sign out</a></div>
 </div>
 
 {% if page.is_delivery_location_enabled %}<div id="delivery_availability_popup"></div>{% endif %}
