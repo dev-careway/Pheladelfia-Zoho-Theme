@@ -862,7 +862,7 @@ html#pha.pha-auth[dir=rtl] body,
 html#pha.pha-auth[dir=rtl] body *:not(svg):not(path):not(circle) { font-family:"IBM Plex Sans Arabic","Tajawal","Segoe UI",sans-serif !important; }
 html#pha.pha-auth .ph-footer { display:none !important; }
 html#pha.pha-auth .pha-brand {
-  background:#10281C url("/images/olive-heritage-tree.jpg") center 40%/cover no-repeat !important;
+  background-color:#10281C !important; background-position:center 40% !important; background-size:cover !important; background-repeat:no-repeat !important;
   overflow:hidden;
 }
 html#pha.pha-auth .pha-brand::before {
@@ -873,7 +873,7 @@ html#pha.pha-auth .pha-brand::after { display:none !important; }
 html#pha.pha-auth .pha-brand > * { position:relative; z-index:1; }
 html#pha.pha-auth .pha-brand-top {
   display:block !important; width:150px; height:64px;
-  background:url("/images/logo-mark-white.png") left center/contain no-repeat !important;
+  background-position:left center !important; background-size:contain !important; background-repeat:no-repeat !important;
 }
 html#pha.pha-auth[dir=rtl] .pha-brand-top { background-position:right center !important; }
 html#pha.pha-auth .pha-brand-top .pha-word { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
