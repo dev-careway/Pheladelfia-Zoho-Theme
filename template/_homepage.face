@@ -114,48 +114,46 @@
       <h2 class="ph-sec-title">Everything for design-led planting</h2>
       <p class="ph-sec-sub">Browse our nursery by plant type — every item grown or selected for the UAE climate.</p>
     </div>
-    <div class="ph-cat-grid">
-      <a class="ph-cat-card" href="{{ ph_url_palm_trees }}">
-        <img src="{{ ph_img }}/palm-grove-fan.jpg" alt="Fan palms at the Pheladelfia nursery" width="800" height="600" loading="lazy">
-        <span class="ph-cat-body">
-          <span class="ph-cat-blurb">Fan, date &amp; specimen palms</span>
-          <span class="ph-cat-name">Palms <span class="ph-cat-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-        </span>
+    <div class="ph-arch-grid">
+      <a class="ph-arch-card" href="{{ ph_url_palm_trees }}">
+        <span class="ph-arch-frame" aria-hidden="true"></span>
+        <span class="ph-arch-img"><img src="/ph-cat-palm-trees.jpg" alt="" width="360" height="360" loading="lazy"></span>
+        <span class="ph-arch-name">Palms</span>
       </a>
-      <a class="ph-cat-card" href="{{ ph_url_trees }}">
-        <img src="{{ ph_img }}/ghaf-tree.jpg" alt="Native Ghaf tree" width="800" height="600" loading="lazy">
-        <span class="ph-cat-body">
-          <span class="ph-cat-blurb">Shade &amp; native trees</span>
-          <span class="ph-cat-name">Trees <span class="ph-cat-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-        </span>
+      <a class="ph-arch-card" href="{{ ph_url_trees }}">
+        <span class="ph-arch-frame" aria-hidden="true"></span>
+        <span class="ph-arch-img"><img src="/ph-cat-trees.jpg" alt="" width="360" height="360" loading="lazy"></span>
+        <span class="ph-arch-name">Trees</span>
       </a>
-      <a class="ph-cat-card" href="{{ ph_url_rare_trees }}">
-        <img src="{{ ph_img }}/phoenix-canariensis.jpg" alt="Specimen palm tree" width="800" height="600" loading="lazy">
-        <span class="ph-cat-body">
-          <span class="ph-cat-blurb">Heritage &amp; monumental specimens</span>
-          <span class="ph-cat-name">Rare &amp; Ancient Trees <span class="ph-cat-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-        </span>
+      <a class="ph-arch-card" href="{{ ph_url_rare_trees }}">
+        <span class="ph-arch-frame" aria-hidden="true"></span>
+        <span class="ph-arch-img"><img src="/ph-cat-rare-ancient-trees.jpg" alt="" width="360" height="360" loading="lazy"></span>
+        <span class="ph-arch-name">Rare &amp; Ancient</span>
       </a>
-      <a class="ph-cat-card" href="{{ ph_url_cacti }}">
-        <img src="{{ ph_img }}/cacti-succulents.jpeg" alt="Giant cacti and succulents at the Pheladelfia nursery" width="1264" height="848" loading="lazy">
-        <span class="ph-cat-body">
-          <span class="ph-cat-blurb">Giant cacti, succulents &amp; Yucca rostrata</span>
-          <span class="ph-cat-name">Cacti &amp; Succulents <span class="ph-cat-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-        </span>
+      <a class="ph-arch-card" href="{{ ph_url_cacti }}">
+        <span class="ph-arch-frame" aria-hidden="true"></span>
+        <span class="ph-arch-img"><img src="/ph-cat-cacti-succulents.jpg" alt="" width="360" height="360" loading="lazy"></span>
+        <span class="ph-arch-name">Cacti &amp; Succulents</span>
       </a>
-      <a class="ph-cat-card" href="{{ ph_url_shrubs }}">
-        <img src="{{ ph_img }}/bougainvillea.jpg" alt="Flowering bougainvillea shrub" width="800" height="600" loading="lazy">
-        <span class="ph-cat-body">
-          <span class="ph-cat-blurb">Flowering shrubs &amp; ground covers</span>
-          <span class="ph-cat-name">Shrubs &amp; Ground Cover <span class="ph-cat-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-        </span>
+      <a class="ph-arch-card" href="{{ ph_url_shrubs }}">
+        <span class="ph-arch-frame" aria-hidden="true"></span>
+        <span class="ph-arch-img"><img src="{{ ph_img }}/bougainvillea.jpg" alt="" width="360" height="360" loading="lazy"></span>
+        <span class="ph-arch-name">Shrubs</span>
       </a>
-      <a class="ph-cat-card" href="{{ ph_url_indoor }}">
-        <img src="{{ ph_img }}/indoor-plants.jpg" alt="Indoor ornamental plants" width="800" height="600" loading="lazy">
-        <span class="ph-cat-body">
-          <span class="ph-cat-blurb">For homes, offices &amp; hotels</span>
-          <span class="ph-cat-name">Indoor Plants <span class="ph-cat-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-        </span>
+      <a class="ph-arch-card" href="{{ ph_url_indoor }}">
+        <span class="ph-arch-frame" aria-hidden="true"></span>
+        <span class="ph-arch-img"><img src="/ph-cat-indoor-ornamentals.jpg" alt="" width="360" height="360" loading="lazy"></span>
+        <span class="ph-arch-name">Indoor plants</span>
+      </a>
+      <a class="ph-arch-card" href="{{ ph_url_art }}">
+        <span class="ph-arch-frame" aria-hidden="true"></span>
+        <span class="ph-arch-img"><img src="{{ ph_img }}/Sculpture.webp" alt="" width="360" height="360" loading="lazy"></span>
+        <span class="ph-arch-name">Sculptures</span>
+      </a>
+      <a class="ph-arch-card" href="{{ ph_url_fertilizers }}">
+        <span class="ph-arch-frame" aria-hidden="true"></span>
+        <span class="ph-arch-img"><img src="{{ ph_img }}/planters.jpg" alt="" width="360" height="360" loading="lazy"></span>
+        <span class="ph-arch-name">Garden supplies</span>
       </a>
     </div>
     <p class="ph-cat-more"><a class="ph-text-link" href="/all-collections">All collections &amp; garden supplies <span aria-hidden="true">→</span></a></p>
