@@ -12,7 +12,7 @@
 .ph-body .ph-header .ph-nav-list > li > a { font-size:16px; }
 .ph-body .ph-header .ph-icon-btn svg { color:inherit; stroke:currentColor; }
 .ph-body .ph-header-top .ph-logo {
-  gap:12px;
+  gap:0;
   direction:ltr;
 }
 .ph-body .ph-header-top .ph-logo img.ph-store-logo {
@@ -23,12 +23,14 @@
   max-width:148px;
   object-fit:contain;
 }
-/* Preserve the lettering inside AGRI instead of flattening it into a white bar. */
+/* V9.0.6: flat white mark on the transparent home header. The SVG filter (#ph-logo-white in _theme.face)
+   keeps the AGRI lettering and drops the baked-in drop shadow of logo-mark.png. */
 .ph-body.is-home > .ph-header .ph-store-logo {
-  filter:grayscale(1) invert(1) brightness(1.15);
+  filter:url(#ph-logo-white);
 }
+/* V9.0.6: caption removed from the header; keep hidden for cached markup. */
 .ph-body .ph-header-top .ph-logo-sub {
-  display:flex;
+  display:none !important;
   gap:0;
   white-space:nowrap;
 }
