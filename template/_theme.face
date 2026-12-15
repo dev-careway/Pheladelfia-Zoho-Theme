@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <script>window.zs_site_resource_path = window.zs_site_resource_path || "";</script>
-  <meta name="ph-theme-build" content="pheladelfia-20261215-v971">
+  <meta name="ph-theme-build" content="pheladelfia-20261215-v972">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script id="ph-language-bootstrap">(function(){
     try{
@@ -30,6 +30,9 @@
     }
     try{localStorage.setItem("ph_lang_v2",l);}catch(e){}
     try{if(!m||m[1]!==l) document.cookie="ph_lang_v2="+l+"; path=/; max-age=31536000; SameSite=Lax";}catch(e){}
+    /* V9.7.2: keep the legacy key in step so the sign-in / register pages follow the chosen language. */
+    try{localStorage.setItem("ph_lang",l);}catch(e){}
+    try{document.cookie="ph_lang="+l+"; path=/; max-age=31536000; SameSite=Lax";}catch(e){}
   })();</script>
   {% if page.is_portal_enabled %}
   <script id="ph-auth-state">
