@@ -3747,6 +3747,13 @@ if (!window.__phJsOnce) {
       if (pair) return pair[2].trim();
       var size = key.match(SIZE);
       if (size) return "\u2066" + size[1] + "\u2069 م (ارتفاع الجذع الصافي)";
+      var dotSize = key.match(/^·\s*(\d+(?:\.\d+)?-\d+(?:\.\d+)?) MTR CT$/);
+      if (dotSize)
+        return "· \u2066" + dotSize[1] + "\u2069 م (ارتفاع الجذع الصافي)";
+      var skuLine = key.match(/^SKU\s+(\S+)$/);
+      if (skuLine) return "رمز المنتج ⁦" + skuLine[1] + "⁩";
+      var yearsExp = key.match(/^(\d+)\+ years$/);
+      if (yearsExp) return "⁦" + yearsExp[1] + "+⁩ سنوات";
       var slideOf = key.match(/^Slide (\d+) of (\d+)$/);
       if (slideOf) return "الشريحة " + slideOf[1] + " من " + slideOf[2];
       var slideN = key.match(/^Slide (\d+)$/);
