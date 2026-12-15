@@ -1,13 +1,28 @@
 <!-- ===== Hero ===== -->
 <section class="ph-hero ph-hero-slider" id="top" data-ph-slider tabindex="0" aria-roledescription="carousel" aria-label="Featured plants">
   <div class="ph-hero-slides">
-    <article class="ph-hero-slide is-active">
-      <div class="ph-hero-media"><img src="{{ ph_img }}/palm-nursery-rows.jpg" alt="Rows of mature palms at the Pheladelfia nursery in Abu Dhabi" width="1600" height="1067" fetchpriority="high"></div>
+    <article class="ph-hero-slide ph-hero-slide--signature is-active">
+      <div class="ph-hero-media"><img src="{{ ph_img }}/olive-heritage-tree.jpg" alt="Ancient specimen olive tree with a sculptural trunk" width="1672" height="941" fetchpriority="high"></div>
+      <div class="ph-hero-overlay" aria-hidden="true"></div>
+      <div class="ph-wrap">
+        <div class="ph-hero-copy">
+          <span class="ph-eyebrow">Signature specimens · Since 2004</span>
+          <h1 class="ph-hero-title">Heritage olive trees for landmark spaces</h1>
+          <p class="ph-hero-lead">Ancient olives, sculptural palms and rare specimen trees — selected, acclimatised and documented at our 1.5 million sq ft nursery in Abu Dhabi.</p>
+          <div class="ph-hero-actions">
+            <a class="ph-btn" href="{{ ph_url_rare_trees }}">Explore signature trees</a>
+            <a class="ph-btn ph-btn-ghost" href="/contact">Request a project quote</a>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="ph-hero-slide">
+      <div class="ph-hero-media"><img src="{{ ph_img }}/palm-nursery-rows.jpg" alt="Rows of mature palms at the Pheladelfia nursery in Abu Dhabi" width="1600" height="1067"></div>
       <div class="ph-hero-overlay" aria-hidden="true"></div>
       <div class="ph-wrap">
         <div class="ph-hero-copy">
           <span class="ph-eyebrow">Pheladelfia Agricultural LLC · Est. 2004</span>
-          <h1 class="ph-hero-title">Plants, palms &amp; trees for your space</h1>
+          <h2 class="ph-hero-title">Plants, palms &amp; trees for your space</h2>
           <p class="ph-hero-lead">Browse palms, specimen trees, indoor plants and garden supplies — grown and sourced for the UAE, with prices and sizes listed online.</p>
           <div class="ph-hero-actions">
             <a class="ph-btn" href="/all-collections">Shop plants</a>
