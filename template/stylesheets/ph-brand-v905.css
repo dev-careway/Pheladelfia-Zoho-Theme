@@ -320,3 +320,18 @@ html[dir=rtl] .ph-body .ph-arch-name { letter-spacing:0; font-size:16px; }
   .ph-body .ph-arch-grid { grid-auto-columns:64%; gap:14px; margin-top:28px; }
   .ph-body .ph-arch-name { font-size:13px; letter-spacing:.1em; }
 }
+
+/* V9.5.1: smaller arch category cards; section shows only the "Shop by category" eyebrow. */
+.ph-body .ph-arch-grid { max-width:1000px; margin:28px auto 0; gap:22px; }
+.ph-body .ph-arch-name { font-size:12.5px; letter-spacing:.1em; }
+@media(max-width:1100px) {
+  .ph-body .ph-arch-grid { max-width:none; grid-auto-columns:215px; gap:16px; }
+}
+@media(max-width:640px) {
+  .ph-body .ph-arch-grid { grid-auto-columns:42%; gap:12px; margin-top:22px; scrollbar-width:none; }
+  .ph-body .ph-arch-grid::-webkit-scrollbar { display:none; }
+  .ph-body .ph-arch-card { border-radius:12px; }
+  .ph-body .ph-arch-frame { left:10%; right:10%; }
+  .ph-body .ph-arch-img { left:16%; right:16%; }
+  .ph-body .ph-arch-name { left:4%; right:4%; font-size:10.5px; letter-spacing:.05em; }
+}
