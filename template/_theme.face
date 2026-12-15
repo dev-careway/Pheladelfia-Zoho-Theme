@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <script>window.zs_site_resource_path = window.zs_site_resource_path || "";</script>
-  <meta name="ph-theme-build" content="pheladelfia-20261215-v972">
+  <meta name="ph-theme-build" content="pheladelfia-20261215-v973">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script id="ph-language-bootstrap">(function(){
     try{
@@ -374,6 +374,7 @@
   })();
   </script>
   <style type="text/css">{{ page.custom_css }}</style>
+  <style>html#pha.pha-auth .pha-brand{background-image:url("{{ ph_img }}/olive-heritage-tree.jpg") !important}html#pha.pha-auth .pha-brand-top{background-image:url("{{ ph_img }}/logo-mark-white.png") !important}</style>
 </head>
 <body class="ph-body{% if page.is_home_page %} is-home{% endif %}">
 <a class="ph-skip-link" href="#ph-main">Skip to content</a>
