@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <script>window.zs_site_resource_path = window.zs_site_resource_path || "";</script>
-  <meta name="ph-theme-build" content="pheladelfia-20261215-v952">
+  <meta name="ph-theme-build" content="pheladelfia-20261215-v960">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script id="ph-language-bootstrap">(function(){
     try{
@@ -550,9 +550,15 @@
     <div class="ph-footer-grid">
       <div>
         <span class="ph-footer-logo">
-          <img src="{{ ph_img }}/logo-full.png" alt="Pheladelfia Agricultural LLC" onerror="this.parentElement.style.display='none'">
+          <img src="{{ ph_img }}/logo-mark-white.png" alt="Pheladelfia Agricultural LLC" onerror="this.parentElement.style.display='none'">
         </span>
         <p class="ph-footer-about">A specialist nursery and specimen-tree supplier in Abu Dhabi since 2004 — growing, sourcing and delivering design-grade plants across the UAE and Gulf.</p>
+        <div class="ph-social" aria-label="Social media">
+          <a class="ph-social-link" href="{{ ph_social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+          <a class="ph-social-link" href="{{ ph_social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg></a>
+          <a class="ph-social-link" href="{{ ph_social_linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm7 0h3.8v1.5h.1c.5-.95 1.8-1.95 3.7-1.95 4 0 4.7 2.6 4.7 6v5.45h-4v-4.8c0-1.15 0-2.65-1.6-2.65s-1.9 1.25-1.9 2.55v4.9h-4z"/></svg></a>
+          <a class="ph-social-link" href="{{ ph_social_x }}" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        </div>
       </div>
       <div>
         <h3>Shop</h3>
@@ -603,22 +609,18 @@
         </ul>
       </div>
     </div>
-    <div class="ph-social" aria-label="Social media">
-      <a class="ph-social-link" href="{{ ph_social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
-      <a class="ph-social-link" href="{{ ph_social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg></a>
-      <a class="ph-social-link" href="{{ ph_social_linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm7 0h3.8v1.5h.1c.5-.95 1.8-1.95 3.7-1.95 4 0 4.7 2.6 4.7 6v5.45h-4v-4.8c0-1.15 0-2.65-1.6-2.65s-1.9 1.25-1.9 2.55v4.9h-4z"/></svg></a>
-      <a class="ph-social-link" href="{{ ph_social_x }}" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-    </div>
-    <nav class="ph-footer-legal" aria-label="Policies">
-      <a href="/legal">Legal information</a>
-      <a href="/refunds">Refunds &amp; returns</a>
-      <a href="/privacy">Privacy policy</a>
-      <a href="/terms">Terms of service</a>
-      <a href="/shipping">Shipping</a>
-    </nav>
-    <div class="ph-footer-bottom">
-      <span>© <span data-ph-year>2026</span> Pheladelfia Agricultural LLC. All rights reserved.</span>
-      <span>{{ ph_vat_short }}</span>
+    <div class="ph-footer-base">
+      <nav class="ph-footer-legal" aria-label="Policies">
+        <a href="/legal">Legal information</a>
+        <a href="/refunds">Refunds &amp; returns</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms of service</a>
+        <a href="/shipping">Shipping</a>
+      </nav>
+      <div class="ph-footer-bottom">
+        <span>© <span data-ph-year>2026</span> Pheladelfia Agricultural LLC. All rights reserved.</span>
+        <span>{{ ph_vat_short }}</span>
+      </div>
     </div>
   </div>
 </footer>
