@@ -262,3 +262,10 @@ html[dir=rtl] body.ph-body :is(main h1,main h2,main h3,.ph-hero-title,.ph-displa
 /* V9.4.6: hero label and its line in the same gold as the logo (sampled from logo-mark.png: #E9D889). */
 .ph-body .ph-hero-slider .ph-hero-copy .ph-eyebrow { color:#E9D889; }
 .ph-body .ph-hero-slider .ph-hero-copy .ph-eyebrow::before { background:linear-gradient(90deg,#ECCC6C 0%,#F4E494 50%,#E9D889 100%); }
+
+/* V9.4.7: a touch of logo gold on the trust cards — gold icons in soft gold-ringed circles,
+   gold dividers and a fine gold hairline along the top edge. Text stays forest green. */
+.ph-body .ph-trust-grid { position:relative; }
+.ph-body .ph-trust-grid::before { content:""; position:absolute; left:28px; right:28px; top:-1px; height:2px; border-radius:2px; background:linear-gradient(90deg,transparent 0%,#E9D889 18%,#ECCC6C 50%,#E9D889 82%,transparent 100%); pointer-events:none; }
+.ph-body .ph-trust-item + .ph-trust-item { border-inline-start-color:rgba(214,190,120,.45); }
+.ph-body .ph-trust-icon { background:radial-gradient(circle at 30% 25%,#FFFDF5 0%,#F6EED3 70%); box-shadow:inset 0 0 0 1px #E2CD86; color:#A8873A; }
