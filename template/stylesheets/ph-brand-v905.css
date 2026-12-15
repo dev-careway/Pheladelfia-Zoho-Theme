@@ -259,3 +259,6 @@ html[dir=rtl] body.ph-body :is(main h1,main h2,main h3,.ph-hero-title,.ph-displa
 @media(max-width:640px) {
   .ph-body .ph-header-top .ph-logo img.ph-store-logo { height:40px; max-width:66px; }
 }
+/* V9.4.6: hero label and its line in the same gold as the logo (sampled from logo-mark.png: #E9D889). */
+.ph-body .ph-hero-slider .ph-hero-copy .ph-eyebrow { color:#E9D889; }
+.ph-body .ph-hero-slider .ph-hero-copy .ph-eyebrow::before { background:linear-gradient(90deg,#ECCC6C 0%,#F4E494 50%,#E9D889 100%); }
