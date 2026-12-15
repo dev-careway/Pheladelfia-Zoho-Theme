@@ -1191,6 +1191,8 @@ window.PH_I18N.ar = {
     "Premium plants & specimen trees, online": "نباتات وأشجار فاخرة، الآن أونلاين",
     "Shop specimen trees, palms and plants from our 1.5 million sq ft nursery in Abu Dhabi — sizes and prices listed, delivered across the UAE.": "تسوّق الأشجار المميزة والنخيل والنباتات من مشتلنا الممتد على 1.5 مليون قدم مربع في أبوظبي — بمقاسات وأسعار واضحة وتوصيل إلى جميع أنحاء الإمارات.",
     "Shop the collection": "تسوّق المجموعة",
+    "Rare & Ancient": "نادرة ومعمّرة",
+    "Shrubs": "الشجيرات",
     "Request a project quote": "اطلب عرض سعر لمشروعك",
     "Ancient specimen olive tree with a sculptural trunk": "شجرة زيتون عتيقة بجذع منحوت",
     "Cacti & succulents for the heat": "صبار وعصاريات تتحمل الحر",
