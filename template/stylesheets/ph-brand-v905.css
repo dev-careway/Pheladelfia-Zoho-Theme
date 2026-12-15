@@ -335,3 +335,22 @@ html[dir=rtl] .ph-body .ph-arch-name { letter-spacing:0; font-size:16px; }
   .ph-body .ph-arch-img { left:16%; right:16%; }
   .ph-body .ph-arch-name { left:4%; right:4%; font-size:10.5px; letter-spacing:.05em; }
 }
+
+/* V9.5.2: "Shop by category" as a forest-green serif title with gold lines and dots (matches the arch cards). */
+.ph-body .ph-section:has(.ph-arch-grid) .ph-sec-head .ph-eyebrow {
+  font-family:var(--font-lux,"Playfair Display",serif); font-size:clamp(26px,2.4vw,34px); font-weight:500;
+  letter-spacing:.01em; text-transform:none; line-height:1.2; gap:18px; color:var(--forest,#1E4D33);
+}
+.ph-body .ph-section:has(.ph-arch-grid) .ph-sec-head .ph-eyebrow::before,
+.ph-body .ph-section:has(.ph-arch-grid) .ph-sec-head .ph-eyebrow::after {
+  content:""; display:block; width:64px; height:7px; flex:none; opacity:1;
+  background:radial-gradient(circle at calc(100% - 3.5px) 50%,#C9A24A 3px,transparent 3.6px),
+             linear-gradient(90deg,rgba(201,162,74,0),#C9A24A) left center/calc(100% - 10px) 1.5px no-repeat;
+}
+.ph-body .ph-section:has(.ph-arch-grid) .ph-sec-head .ph-eyebrow::after { transform:scaleX(-1); }
+html[dir=rtl] .ph-body .ph-section:has(.ph-arch-grid) .ph-sec-head .ph-eyebrow { font-family:var(--font-lux-ar,"El Messiri",serif) !important; letter-spacing:0; }
+@media(max-width:640px) {
+  .ph-body .ph-section:has(.ph-arch-grid) .ph-sec-head .ph-eyebrow { font-size:24px; gap:12px; }
+  .ph-body .ph-section:has(.ph-arch-grid) .ph-sec-head .ph-eyebrow::before,
+  .ph-body .ph-section:has(.ph-arch-grid) .ph-sec-head .ph-eyebrow::after { width:40px; }
+}
