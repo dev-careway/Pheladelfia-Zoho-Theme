@@ -25,9 +25,15 @@
 }
 /* V9.0.6: flat white mark on the transparent home header. The SVG filter (#ph-logo-white in _theme.face)
    keeps the AGRI lettering and drops the baked-in drop shadow of logo-mark.png. */
-.ph-body.is-home > .ph-header .ph-store-logo {
+.ph-body.is-home > .ph-header .ph-logo:not(.has-white) .ph-store-logo {
   filter:url(#ph-logo-white);
 }
+/* V9.0.7: smooth white copy (built in _theme.face) replaces the filtered logo on the transparent home header. */
+.ph-body .ph-header-top .ph-logo img.ph-logo-white { display:none; }
+.ph-body.is-home > .ph-header .ph-logo.has-white img.ph-logo-white { display:block; filter:none; }
+.ph-body.is-home > .ph-header .ph-logo.has-white img.ph-store-logo:not(.ph-logo-white) { display:none; }
+.ph-body.is-home > .ph-header:is(.is-solid,:has(.ph-drop:hover),:has(.ph-drop:focus-within),:has(.ph-account-menu[open]),:has(.is-search-open)) .ph-logo.has-white img.ph-logo-white { display:none; }
+.ph-body.is-home > .ph-header:is(.is-solid,:has(.ph-drop:hover),:has(.ph-drop:focus-within),:has(.ph-account-menu[open]),:has(.is-search-open)) .ph-logo.has-white img.ph-store-logo:not(.ph-logo-white) { display:block; }
 /* V9.0.6: caption removed from the header; keep hidden for cached markup. */
 .ph-body .ph-header-top .ph-logo-sub {
   display:none !important;
