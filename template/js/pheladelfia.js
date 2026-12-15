@@ -80,7 +80,9 @@
       seenProducts = new Set(),
       requests = 0;
     var queue = Array.from(
-      document.querySelectorAll('.ph-cat-grid a[href*="/categories/"]'),
+      document.querySelectorAll(
+        '.ph-cat-grid a[href*="/categories/"], .ph-arch-grid a[href*="/categories/"]',
+      ),
     ).map(function (link) {
       return link.href;
     });
