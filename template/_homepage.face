@@ -112,39 +112,15 @@
     <div class="ph-sec-head ph-sec-head-center">
       <span class="ph-eyebrow">Shop by category</span>
     </div>
-    <div class="ph-bento" data-ph-cat-links>
-      <a class="ph-bento-tile ph-bento-xl" href="{{ ph_url_palm_trees }}">
-        <img src="{{ ph_img }}/palm-nursery-rows-hq.jpg" alt="" loading="lazy">
-        <span class="ph-bento-cap"><span class="ph-bento-name">Palms</span><span class="ph-bento-cta">Shop now</span></span>
-      </a>
-      <a class="ph-bento-tile" href="{{ ph_url_trees }}">
-        <img src="/ph-cat-trees.jpg" alt="" loading="lazy">
-        <span class="ph-bento-cap"><span class="ph-bento-name">Trees</span><span class="ph-bento-cta">Shop now</span></span>
-      </a>
-      <a class="ph-bento-tile" href="{{ ph_url_rare_trees }}">
-        <img src="/ph-cat-rare-ancient-trees.jpg" alt="" loading="lazy">
-        <span class="ph-bento-cap"><span class="ph-bento-name">Rare &amp; Ancient</span><span class="ph-bento-cta">Shop now</span></span>
-      </a>
-      <a class="ph-bento-tile" href="{{ ph_url_cacti }}">
-        <img src="/ph-cat-cacti-succulents.jpg" alt="" loading="lazy">
-        <span class="ph-bento-cap"><span class="ph-bento-name">Cacti &amp; Succulents</span><span class="ph-bento-cta">Shop now</span></span>
-      </a>
-      <a class="ph-bento-tile" href="{{ ph_url_shrubs }}">
-        <img src="{{ ph_img }}/bougainvillea.jpg" alt="" loading="lazy">
-        <span class="ph-bento-cap"><span class="ph-bento-name">Shrubs</span><span class="ph-bento-cta">Shop now</span></span>
-      </a>
-      <a class="ph-bento-tile" href="{{ ph_url_indoor }}">
-        <img src="/ph-cat-indoor-ornamentals.jpg" alt="" loading="lazy">
-        <span class="ph-bento-cap"><span class="ph-bento-name">Indoor plants</span><span class="ph-bento-cta">Shop now</span></span>
-      </a>
-      <a class="ph-bento-tile ph-bento-wide" href="{{ ph_url_art }}">
-        <img src="{{ ph_img }}/Sculpture.webp" alt="" loading="lazy">
-        <span class="ph-bento-cap"><span class="ph-bento-name">Sculptures</span><span class="ph-bento-cta">Shop now</span></span>
-      </a>
-      <a class="ph-bento-tile" href="{{ ph_url_fertilizers }}">
-        <img src="{{ ph_img }}/planters.jpg" alt="" loading="lazy">
-        <span class="ph-bento-cap"><span class="ph-bento-name">Garden supplies</span><span class="ph-bento-cta">Shop now</span></span>
-      </a>
+    <div class="ph-circles" data-ph-cat-links>
+      <a class="ph-circle" href="{{ ph_url_palm_trees }}"><span class="ph-circle-img"><img src="/ph-cat-palm-trees.jpg" alt="" loading="lazy"></span><span class="ph-circle-name">Palms</span></a>
+      <a class="ph-circle" href="{{ ph_url_trees }}"><span class="ph-circle-img"><img src="/ph-cat-trees.jpg" alt="" loading="lazy"></span><span class="ph-circle-name">Trees</span></a>
+      <a class="ph-circle" href="{{ ph_url_rare_trees }}"><span class="ph-circle-img"><img src="/ph-cat-rare-ancient-trees.jpg" alt="" loading="lazy"></span><span class="ph-circle-name">Rare &amp; Ancient</span></a>
+      <a class="ph-circle" href="{{ ph_url_cacti }}"><span class="ph-circle-img"><img src="/ph-cat-cacti-succulents.jpg" alt="" loading="lazy"></span><span class="ph-circle-name">Cacti &amp; Succulents</span></a>
+      <a class="ph-circle" href="{{ ph_url_shrubs }}"><span class="ph-circle-img"><img src="{{ ph_img }}/bougainvillea.jpg" alt="" loading="lazy"></span><span class="ph-circle-name">Shrubs</span></a>
+      <a class="ph-circle" href="{{ ph_url_indoor }}"><span class="ph-circle-img"><img src="/ph-cat-indoor-ornamentals.jpg" alt="" loading="lazy"></span><span class="ph-circle-name">Indoor plants</span></a>
+      <a class="ph-circle" href="{{ ph_url_art }}"><span class="ph-circle-img"><img src="{{ ph_img }}/Sculpture.webp" alt="" loading="lazy"></span><span class="ph-circle-name">Sculptures</span></a>
+      <a class="ph-circle" href="{{ ph_url_fertilizers }}"><span class="ph-circle-img"><img src="{{ ph_img }}/planters.jpg" alt="" loading="lazy"></span><span class="ph-circle-name">Garden supplies</span></a>
     </div>
     <p class="ph-cat-more"><a class="ph-text-link" href="/all-collections">All collections &amp; garden supplies <span aria-hidden="true">→</span></a></p>
   </div>
@@ -164,29 +140,52 @@
   </div>
 </section>
 
-<!-- ===== About Pheladelfia (compact) ===== -->
-<section class="ph-section">
-  <div class="ph-wrap">
-    <div class="ph-about-grid">
-      <div class="ph-about-media">
-        <img src="{{ ph_img }}/palm-single-specimen.jpg" alt="A specimen fan palm at our nursery" width="800" height="1000" loading="lazy">
-      </div>
-      <div class="ph-about-copy">
-        <span class="ph-eyebrow">About Pheladelfia</span>
-        <h2 class="ph-about-title">Growing &amp; supplying the Emirates since 2004</h2>
-        <p>Pheladelfia Agricultural LLC is a specialist nursery and specimen-tree supplier based in Al Ajban, Abu Dhabi, with a branch in Warsan, Dubai. For over two decades we have grown, sourced and delivered palms, trees, indoor plants and garden supplies — acclimatised for the UAE climate and backed by documented quality.</p>
-        <p class="ph-about-points">
-          <span>Al Ajban nursery · Warsan branch</span>
-          <span>Landscape &amp; contractor supply</span>
-          <span>ISO-certified quality &amp; safety</span>
-        </p>
-        <a class="ph-text-link" href="/about">About Pheladelfia <span aria-hidden="true">→</span></a>
+<!-- ===== About + certifications ===== -->
+<section class="ph-section ph-certs ph-aboutx" id="certifications">
+  <div class="ph-wrap ph-aboutx-grid">
+    <div class="ph-aboutx-copy">
+      <span class="ph-aboutx-eyebrow">About Pheladelfia</span>
+      <h2 class="ph-aboutx-title">Growing &amp; supplying the Emirates since 2004</h2>
+      <p class="ph-aboutx-lead">A specialist nursery and specimen-tree supplier in Abu Dhabi since 2004 — growing, sourcing and delivering design-grade plants across the UAE and Gulf.</p>
+      <ul class="ph-aboutx-facts">
+        <li><strong>2004</strong><span>Founded</span></li>
+        <li><strong dir="ltr">1.5M</strong><span>sq ft nursery</span></li>
+        <li><strong>3</strong><span>ISO certifications</span></li>
+      </ul>
+      <a class="ph-aboutx-link" href="/about">About Pheladelfia</a>
+    </div>
+    <div class="ph-aboutx-certs">
+      <p class="ph-aboutx-certs-head"><span>Certified excellence</span><span>Bureau Veritas · EIAC-accredited</span></p>
+      <div class="ph-cert-grid">
+        <article class="ph-cert-card">
+          <a class="ph-cert-thumb" href="{{ ph_img }}/cert-iso-9001-full.jpg" target="_blank" rel="noopener" aria-label="View certificate">
+            <img src="{{ ph_img }}/cert-iso-9001.jpg" alt="ISO 9001:2015 certificate" loading="lazy">
+            <span class="ph-cert-view">View certificate</span>
+          </a>
+          <h3 data-ph-no-translate>ISO 9001:2015</h3>
+          <p class="ph-cert-name">Quality Management System</p>
+        </article>
+        <article class="ph-cert-card">
+          <a class="ph-cert-thumb" href="{{ ph_img }}/cert-iso-14001-full.jpg" target="_blank" rel="noopener" aria-label="View certificate">
+            <img src="{{ ph_img }}/cert-iso-14001.jpg" alt="ISO 14001:2015 certificate" loading="lazy">
+            <span class="ph-cert-view">View certificate</span>
+          </a>
+          <h3 data-ph-no-translate>ISO 14001:2015</h3>
+          <p class="ph-cert-name">Environmental Management System</p>
+        </article>
+        <article class="ph-cert-card">
+          <a class="ph-cert-thumb" href="{{ ph_img }}/cert-iso-45001-full.jpg" target="_blank" rel="noopener" aria-label="View certificate">
+            <img src="{{ ph_img }}/cert-iso-45001.jpg" alt="ISO 45001:2018 certificate" loading="lazy">
+            <span class="ph-cert-view">View certificate</span>
+          </a>
+          <h3 data-ph-no-translate>ISO 45001:2018</h3>
+          <p class="ph-cert-name">Occupational Health &amp; Safety Management System</p>
+        </article>
       </div>
     </div>
   </div>
 </section>
 
-{% include "_certifications" %}
 
 <!-- ===== Clients (marquee) ===== -->
 <section class="ph-section ph-clients">
