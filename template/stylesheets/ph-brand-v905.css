@@ -925,3 +925,7 @@ html#pha.pha-auth .ph-portal-box a { color:#183D2B !important; text-decoration-c
   html#pha.pha-auth .pha-brand-copy { display:none !important; }
   html#pha.pha-auth .pha-brand-kicker { margin:0 !important; }
 }
+
+/* V9.7.4: footer social row now holds 7 channels (from Zoho Social) - allow wrapping, tighter on phones */
+.ph-body .ph-footer .ph-social { flex-wrap:wrap; }
+@media (max-width:480px){ .ph-body .ph-footer .ph-social { gap:8px; } .ph-body .ph-footer .ph-social-link { width:38px; height:38px; } .ph-body .ph-footer .ph-social-link svg { width:16px; height:16px; } }
