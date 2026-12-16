@@ -805,7 +805,8 @@ window.PH_I18N.ar = {
     /* ---- Homepage V8.5 ---- */
     "Plants, palms & trees for your space": "نباتات ونخيل وأشجار تناسب مساحتك",
     "Explore palms": "اكتشف النخيل",
-    "Premium plants, palms & trees — grown & sourced in the UAE": "نباتات ونخيل وأشجار فاخرة — مُزرعة ومُورَّدة في الإمارات",
+    "Premium plants, palms & trees — grown & sourced in the UAE": "نباتات ونخيل وأشجار فاخرة — مزروعة ومورّدة في الإمارات",
+    "Premium plants, palms & trees in the UAE": "نباتات ونخيل وأشجار فاخرة في الإمارات",
     "Search plants, palms, trees…": "ابحث عن النباتات والنخيل والأشجار…",
     "All plants": "جميع النباتات",
     "Indoor plants": "النباتات الداخلية",
@@ -1226,5 +1227,13 @@ window.PH_I18N.ar = {
     "Select state": "اختر الإمارة",
     "Select State": "اختر الإمارة",
     "Select country": "اختر الدولة",
-    "Enter your phone number": "أدخل رقم الهاتف"
+    "Enter your phone number": "أدخل رقم الهاتف",
+    "1.5M": "1.5 مليون",
+    "Palm rows at the Pheladelfia nursery in Al Ajban": "صفوف النخيل في مشتل فلادلفيا بالعجبان",
+    "AECOM": "إيكوم",
+    "Currie & Brown": "كوري آند براون",
+    "Multiplex": "ملتيبلكس",
+    "NEOM": "نيوم",
+    "Turner & Townsend": "تيرنر آند تاونسند",
+    "X (Twitter)": "إكس (تويتر سابقًا)"
 };
