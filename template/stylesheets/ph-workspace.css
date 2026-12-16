@@ -449,9 +449,9 @@ html[dir='rtl'] .phx-shell .phx-flow select {
 /* V9.7.8 — checkout phone field, summary total, calmer purchase pages */
 .phx-shell .phx-main { animation:none !important; }
 .phx-shell .phx-flow .theme-form-col .theme-phone-input-group { flex-wrap:nowrap !important; }
-.phx-shell .phx-flow .theme-form-col .theme-checkout-select-wrap.theme-mobile-code-col { position:relative !important; flex:0 0 104px; width:104px !important; min-width:104px; }
-.phx-shell .phx-flow .theme-form-col .theme-mobile-code-col .theme-checkout-country-code-display { position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; min-height:0; z-index:1; pointer-events:none; font-size:16px; font-weight:600; color:var(--px-ink); }
-.phx-shell .phx-flow .theme-form-col .theme-mobile-code-col select { width:100% !important; color:transparent; }
+.phx-shell .phx-flow .theme-form-col .theme-checkout-select-wrap.theme-mobile-code-col { position:relative !important; flex:0 0 100px; width:100px !important; min-width:100px; }
+.phx-shell .phx-flow .theme-form-col .theme-mobile-code-col .theme-checkout-country-code-display { position:absolute !important; inset:1px !important; width:auto !important; height:auto !important; min-height:0; z-index:1; pointer-events:none; border:0 !important; border-radius:9px; background:#fff !important; font-size:16px; font-weight:600; color:var(--px-ink); }
+.phx-shell .phx-flow .theme-form-col .theme-mobile-code-col select { width:100% !important; color:transparent; border:1px solid #d5ddd2 !important; border-radius:10px !important; background-color:#fff !important; }
 .phx-shell .phx-flow .theme-form-col .theme-phone-input-group .theme-telephone-number-col { flex:1 1 0 !important; width:auto !important; min-width:0; }
 .phx-shell .phx-flow .theme-cart-details > .theme-cart-details-inner { width:auto !important; }
 .phx-shell .phx-flow .theme-cart-details-inner > * { align-self:stretch; width:100%; max-width:100%; box-sizing:border-box; }
