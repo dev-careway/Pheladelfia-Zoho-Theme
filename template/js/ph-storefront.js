@@ -155,3 +155,64 @@
 
 /* V9.7.0: certificate preview window — opens the full certificate inside the page. */
 (function(){function init(){var links=document.querySelectorAll(".ph-certs .ph-cert-thumb");if(!links.length||document.querySelector(".ph-cert-dialog"))return;var dlg=document.createElement("dialog");if(typeof dlg.showModal!=="function")return;var ar=(document.documentElement.lang||"").indexOf("ar")===0||document.documentElement.dir==="rtl";dlg.className="ph-cert-dialog";dlg.setAttribute("aria-label",ar?"معاينة الشهادة":"Certificate preview");dlg.innerHTML='<button type="button" class="ph-cert-close" aria-label="'+(ar?"إغلاق":"Close")+'">&times;</button><figure><img alt=""><figcaption><span class="ph-cert-cap"></span><a class="ph-cert-open" target="_blank" rel="noopener">'+(ar?"عرض بالحجم الكامل":"Open full size")+'</a></figcaption></figure>';document.body.appendChild(dlg);var img=dlg.querySelector("img"),cap=dlg.querySelector(".ph-cert-cap"),open=dlg.querySelector(".ph-cert-open");dlg.querySelector(".ph-cert-close").addEventListener("click",function(){dlg.close();});dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});dlg.addEventListener("close",function(){img.removeAttribute("src");});Array.prototype.forEach.call(links,function(a){a.addEventListener("click",function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();var card=a.closest(".ph-cert-card");var t=card&&card.querySelector("h3"),n=card&&card.querySelector(".ph-cert-name");var label=(t?t.textContent.trim():"")+(n?" — "+n.textContent.trim():"");img.src=a.getAttribute("href");img.alt=label;cap.textContent=label;open.href=a.getAttribute("href");dlg.showModal();});});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();
+/* V9.7.5: Featured plants - card body built from the product page (bilingual name, clear-trunk range, sizes, "From" price) and a spotlight layout while only one product is published. */
+(function(){"use strict";
+function isAr(){return (document.documentElement.lang||"").indexOf("ar")===0||document.documentElement.dir==="rtl";}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function num(n){return Number(n).toLocaleString("en-US",{maximumFractionDigits:2});}
+function aed(n,ar){return ar?"⁦"+num(n)+" د.إ⁩":"AED "+num(n);}
+function m(t,ar){return ar?"⁦"+t+"⁩ م":t+" m";}
+function sizesLabel(n,ar){if(!ar)return n+(n===1?" size":" sizes");if(n===1)return "مقاس واحد";if(n===2)return "مقاسان";if(n<=10)return n+" مقاسات";return n+" مقاسًا";}
+var L={en:{from:"From",trunk:"Clear trunk",sizes:"Sizes",feat:"Featured specimen",cta:"Choose your size",note:"Priced per specimen · Delivered across the UAE",more:"more",price:"Price"},
+ar:{from:"ابتداءً من",trunk:"ارتفاع الجذع",sizes:"المقاسات",feat:"نبتة مختارة",cta:"اختر المقاس",note:"السعر لكل نبتة · التوصيل إلى جميع أنحاء الإمارات",more:"المزيد",price:"السعر"}};
+function parseSize(t){var r=t.match(/(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)\s*MTR/i);return r?[+r[1],+r[2]]:null;}
+async function enhance(card,solo){
+  if(card.hasAttribute("data-ph-fx"))return;card.setAttribute("data-ph-fx","");
+  var ar=isAr(),t=ar?L.ar:L.en;
+  var link=card.querySelector("a.ph-product-link"),body=card.querySelector(".ph-card-body");if(!link||!body)return;
+  var h3=body.querySelector(".ph-h3"),pr=body.querySelector("[data-zs-selling-price]");
+  var min=pr?parseFloat(pr.getAttribute("data-ph-price-min")||pr.getAttribute("data-zs-selling-price")):NaN;
+  var name=h3?h3.textContent.trim():"",sizes=[];
+  try{var html=await fetch(link.href,{credentials:"same-origin"}).then(function(r){return r.ok?r.text():"";});
+    var d=new DOMParser().parseFromString(html,"text/html");
+    var k=d.querySelector(".ph-product-buy .ph-kicker");if(k&&/\|/.test(k.textContent))name=k.textContent.trim();
+    var seen={};Array.prototype.forEach.call(d.querySelectorAll(".ph-size-chip"),function(c){var s=c.textContent.trim();if(s&&!seen[s]){seen[s]=1;sizes.push(s);}});
+    if(isNaN(min)){var p=d.querySelector("[data-ph-price]");if(p)min=parseFloat(p.getAttribute("data-ph-price-min")||p.getAttribute("data-zs-selling-price"));}
+  }catch(e){}
+  var parts=name.split("|"),latin=parts[0].trim(),arab=parts.length>1?parts[1].trim():"";
+  if(latin&&latin===latin.toUpperCase())latin=latin.charAt(0)+latin.slice(1).toLowerCase();
+  var main=ar&&arab?arab:latin,alt=ar?latin:arab;
+  var ranges=sizes.map(parseSize).filter(Boolean),lo=null,hi=null;
+  ranges.forEach(function(r){lo=lo===null?r[0]:Math.min(lo,r[0]);hi=hi===null?r[1]:Math.max(hi,r[1]);});
+  var trunk=lo!==null?m(num(lo)+"–"+num(hi),ar):"";
+  var price=isNaN(min)?"":aed(min,ar);
+  var h='';
+  if(solo)h+='<span class="ph-fx-eyebrow">'+esc(t.feat)+'</span>';
+  else if(trunk)h+='<span class="ph-fx-kicker">'+esc(t.trunk)+' · '+esc(trunk)+'</span>';
+  h+='<h3 class="ph-h3 ph-fx-name'+(ar?'':' is-latin')+'">'+esc(main)+'</h3>';
+  if(alt)h+='<p class="ph-fx-alt'+(ar?' is-latin':'')+'" lang="'+(ar?'en':'ar')+'">'+esc(alt)+'</p>';
+  if(solo){
+    h+='<dl class="ph-fx-facts">';
+    if(trunk)h+='<div><dt>'+esc(t.trunk)+'</dt><dd>'+esc(trunk)+'</dd></div>';
+    if(sizes.length)h+='<div><dt>'+esc(t.sizes)+'</dt><dd>'+sizes.length+'</dd></div>';
+    if(price)h+='<div><dt>'+esc(t.price)+'</dt><dd><small>'+esc(t.from)+'</small> '+esc(price)+'</dd></div>';
+    h+='</dl>';
+    if(ranges.length){h+='<div class="ph-fx-chips">';ranges.slice(0,6).forEach(function(r){h+='<span>'+esc(m(num(r[0])+"–"+num(r[1]),ar))+'</span>';});if(ranges.length>6)h+='<span class="is-more">+'+(ranges.length-6)+' '+esc(t.more)+'</span>';h+='</div>';}
+    h+='<span class="ph-fx-cta">'+esc(t.cta)+'<i aria-hidden="true">→</i></span><p class="ph-fx-note">'+esc(t.note)+'</p>';
+  }else{
+    h+='<div class="ph-fx-foot">';
+    if(price)h+='<span class="ph-fx-price"><small>'+esc(t.from)+'</small> '+esc(price)+'</span>';
+    if(sizes.length)h+='<span class="ph-fx-sizes">'+esc(sizesLabel(sizes.length,ar))+'</span>';
+    h+='</div>';
+  }
+  body.innerHTML=h;body.classList.add("ph-fx");
+}
+function run(grid){
+  if(grid.getAttribute("aria-busy")!=="false"||grid.__phFx)return;grid.__phFx=true;
+  var cards=grid.querySelectorAll("[data-ph-product-card]");
+  var solo=cards.length===1;grid.classList.toggle("ph-fx-solo",solo);grid.classList.toggle("ph-fx-few",cards.length>1&&cards.length<4);
+  Array.prototype.forEach.call(cards,function(c){enhance(c,solo);});
+}
+function init(){var grid=document.querySelector(".ph-feat [data-ph-best-sellers]");if(!grid)return;run(grid);if(!grid.__phFx)new MutationObserver(function(){run(grid);}).observe(grid,{attributes:true,attributeFilter:["aria-busy"]});}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
