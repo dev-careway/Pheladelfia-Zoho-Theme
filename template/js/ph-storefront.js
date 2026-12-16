@@ -190,7 +190,7 @@ async function enhance(card,solo){
   if(solo)h+='<span class="ph-fx-eyebrow">'+esc(t.feat)+'</span>';
   else if(trunk)h+='<span class="ph-fx-kicker">'+esc(t.trunk)+' · '+esc(trunk)+'</span>';
   h+='<h3 class="ph-h3 ph-fx-name'+(ar?'':' is-latin')+'">'+esc(main)+'</h3>';
-  if(alt)h+='<p class="ph-fx-alt'+(ar?' is-latin':'')+'" lang="'+(ar?'en':'ar')+'">'+esc(alt)+'</p>';
+  if(alt)h+='<p data-ph-no-translate class="ph-fx-alt'+(ar?' is-latin':'')+'" lang="'+(ar?'en':'ar')+'">'+esc(alt)+'</p>';
   if(solo){
     h+='<dl class="ph-fx-facts">';
     if(trunk)h+='<div><dt>'+esc(t.trunk)+'</dt><dd>'+esc(trunk)+'</dd></div>';
