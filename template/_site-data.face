@@ -24,9 +24,12 @@
 {% assign ph_vat_short = "Prices in AED, excluding 5% VAT." %}
 {% assign ph_delivery_note = "Delivered across the UAE" %}
 {% assign ph_social_instagram = "https://www.instagram.com/pheladelfiaagri/" %}
-{% assign ph_social_facebook = "https://www.facebook.com/pheladelfiaagri/" %}
-{% assign ph_social_linkedin = "https://www.linkedin.com/company/pheladelfiaagri/" %}
+{% assign ph_social_facebook = "https://www.facebook.com/103274698729036" %}
+{% assign ph_social_linkedin = "https://www.linkedin.com/company/97873020/" %}
 {% assign ph_social_x = "https://x.com/pheladelfiaagri" %}
+{% assign ph_social_tiktok = "https://www.tiktok.com/@pheladelfiaagri" %}
+{% assign ph_social_pinterest = "https://www.pinterest.com/pheladelfiaagri/" %}
+{% assign ph_social_snapchat = "https://www.snapchat.com/@pheladelfiallc" %}
 
 {% assign ph_url_palm_trees = "/categories/palm_trees/1149036000001419436" %}
 {% assign ph_url_washingtonia = "/categories/washingtonia-robusta-واشنطونيا-روبوستا/1149036000001419475" %}
