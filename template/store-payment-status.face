@@ -3,36 +3,65 @@
 <div class="phx-shell phx-result">
 {% include "_purchase-header" %}
 <section class="phx-main">
-  <div class="phx-receipt {% if payment_status.order_placed %}is-success{% else %}is-error{% endif %}">
+  <div class="phx-receipt phx-r2 {% if payment_status.order_placed %}is-success{% else %}is-error{% endif %}">
+  <div class="phx-r2-hero">
   {% if payment_status.order_placed %}
-    <div class="phx-result-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m5 12 4 4L19 6"/></svg></div>
-    <p class="phx-eyebrow">ORDER RECEIVED</p><h1>Thank you.</h1><p>Your order has been received. Keep your order reference for any enquiries.</p>
+    <div class="phx-result-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></div>
+    <div class="phx-r2-head"><p class="phx-eyebrow">ORDER RECEIVED</p><h1>Thank you for your order</h1><p>We have received your order and sent a summary to your email. Our nursery team will review it and confirm shortly.</p></div>
+    {% if payment_status.salesorder_number %}<div class="phx-r2-ref"><span>Order number</span><strong dir="ltr">{{ payment_status.salesorder_number }}</strong></div>{% endif %}
   {% else %}
-    <div class="phx-result-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v1"/></svg></div>
-    <p class="phx-eyebrow">LET’S GET THIS SORTED</p><h1>Payment needs attention</h1><p>We could not confirm this payment. If you see a charge, contact our team with your order reference before trying again.</p>
+    <div class="phx-result-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5m0 3.2v.3"/></svg></div>
+    <div class="phx-r2-head"><p class="phx-eyebrow">LET’S GET THIS SORTED</p><h1>Payment needs attention</h1><p>We could not confirm this payment. If you see a charge, contact our team with your order reference before trying again.</p></div>
   {% endif %}
-  <dl class="phx-receipt-details">
-    {% if payment_status.salesorder_number %}<div><dt>Order reference</dt><dd>{{ payment_status.salesorder_number }}</dd></div>{% endif %}
-    {% if payment_status.amount_formatted %}<div><dt>Order amount</dt><dd>{{ payment_status.amount_formatted }}</dd></div>{% endif %}
-    {% if payment_status.payment_mode %}<div><dt>Payment method</dt><dd>{{ payment_status.payment_mode }}</dd></div>{% endif %}
-    {% if payment_status.transaction_status %}<div><dt>Status</dt><dd>{{ payment_status.transaction_status }}</dd></div>{% endif %}
-    {% if payment_status.customer_email %}<div><dt>Email</dt><dd>{{ payment_status.customer_email }}</dd></div>{% endif %}
-  </dl>
+  </div>
+  <div class="phx-r2-grid">
+  <div class="phx-r2-col">
+  {% if payment_status.order_placed %}
+    <ol class="phx-r2-steps" aria-label="What happens next">
+      <li class="is-done"><span class="phx-r2-dot" aria-hidden="true">1</span><div><strong>Order received</strong><p>Your order summary has been emailed to you.</p></div></li>
+      <li><span class="phx-r2-dot" aria-hidden="true">2</span><div><strong>Confirmation &amp; tax invoice</strong><p>Once we confirm stock, you will receive an order confirmation and your tax invoice by email.</p></div></li>
+      <li><span class="phx-r2-dot" aria-hidden="true">3</span><div><strong>Delivery or collection</strong><p>Our team will contact you to arrange a convenient delivery time.</p></div></li>
+    </ol>
+  {% else %}
+    {% if payment_status.error %}<p class="phx-error" role="alert">{{ payment_status.error }}</p>{% endif %}
+  {% endif %}
+    <dl class="phx-receipt-details">
+      {% if payment_status.salesorder_number %}<div><dt>Order reference</dt><dd dir="ltr">{{ payment_status.salesorder_number }}</dd></div>{% endif %}
+      {% if payment_status.amount_formatted %}<div><dt>Order amount</dt><dd>{{ payment_status.amount_formatted }}</dd></div>{% endif %}
+      {% if payment_status.payment_mode %}<div><dt>Payment method</dt><dd>{{ payment_status.payment_mode }}</dd></div>{% endif %}
+      {% if payment_status.transaction_status %}<div><dt>Status</dt><dd>{{ payment_status.transaction_status }}</dd></div>{% endif %}
+      {% if payment_status.customer_email %}<div><dt>Email</dt><dd dir="ltr">{{ payment_status.customer_email }}</dd></div>{% endif %}
+    </dl>
+    <div class="phx-r2-actions">
+    {% if payment_status.order_placed %}
+      <a class="phx-button" href="/all-collections">Continue shopping <span aria-hidden="true">→</span></a>
+      {% if page.is_portal_enabled %}<a class="phx-r2-ghost" href="/account/orders">View my orders</a>{% endif %}
+    {% else %}
+      <a class="phx-button" href="/cart">Back to cart <span aria-hidden="true">→</span></a>
+      <a class="phx-r2-ghost" href="mailto:{{ ph_email }}">Contact our team</a>
+    {% endif %}
+    </div>
+  </div>
+  <aside class="phx-r2-side">
   {% if payment_status.order_placed %}
     {% for order in payment_status.order_info %}
     <div class="phx-receipt-order"><h2>Order summary</h2>
-    {% for item in order.line_items %}<div class="phx-summary-line"><span>{{ item.name }} <small>× {{ item.quantity }}</small></span><strong>{{ currency.symbol }} {{ item.rate }}</strong></div>{% endfor %}
+    {% for item in order.line_items %}<div class="phx-summary-line phx-r2-item"><span>{{ item.name }} <small>× {{ item.quantity }}</small></span><strong>{{ currency.symbol }} {{ item.rate }}</strong></div>{% endfor %}
     {% if order.sub_total %}<div class="phx-summary-line"><span>Subtotal</span><strong>{{ currency.symbol }} {{ order.sub_total }}</strong></div>{% endif %}
     {% if order.shipping_charge %}<div class="phx-summary-line"><span>Delivery</span><strong>{{ currency.symbol }} {{ order.shipping_charge }}</strong></div>{% endif %}
     {% if order.tax_total %}<div class="phx-summary-line"><span>VAT</span><strong>{{ currency.symbol }} {{ order.tax_total }}</strong></div>{% endif %}
+    {% if payment_status.amount_formatted %}<div class="phx-summary-line phx-r2-total"><span>Total</span><strong>{{ payment_status.amount_formatted }}</strong></div>{% endif %}
     </div>{% endfor %}
-    <a class="phx-button" href="/all-collections">Continue shopping <span aria-hidden="true">→</span></a>
-    {% if page.is_portal_enabled %}<a class="phx-inline-link" href="/account/orders">View my orders</a>{% endif %}
-  {% else %}
-    {% if payment_status.error %}<p class="phx-error" role="alert">{{ payment_status.error }}</p>{% endif %}
-    <a class="phx-button" href="/cart">Back to cart <span aria-hidden="true">→</span></a>
-    <a class="phx-inline-link" href="mailto:{{ ph_email }}">Contact our team</a>
   {% endif %}
+    <div class="phx-r2-help">
+      <h2>Need help with your order?</h2>
+      <p>Call, WhatsApp or email us and quote your order number.</p>
+      <a href="{{ ph_phone_tel }}"><span aria-hidden="true">☎</span><bdi dir="ltr">{{ ph_phone_display }}</bdi></a>
+      <a href="{{ ph_whatsapp_url }}" target="_blank" rel="noopener"><span aria-hidden="true">✆</span>WhatsApp</a>
+      <a href="mailto:{{ ph_email }}"><span aria-hidden="true">✉</span><bdi dir="ltr">{{ ph_email }}</bdi></a>
+    </div>
+  </aside>
+  </div>
   </div>
 </section>
 {% include "_purchase-footer" %}
