@@ -216,3 +216,28 @@ function run(grid){
 function init(){var grid=document.querySelector(".ph-feat [data-ph-best-sellers]");if(!grid)return;run(grid);if(!grid.__phFx)new MutationObserver(function(){run(grid);}).observe(grid,{attributes:true,attributeFilter:["aria-busy"]});}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+
+/* V9.7.8 — tidy Zoho checkout money text in English: "AED140.00" -> "AED 140.00", "(1 Items)" -> "(1 item)" */
+(function(){
+"use strict";
+function isAr(){var h=document.documentElement;return h.getAttribute("dir")==="rtl"||/^ar/i.test(h.getAttribute("lang")||"");}
+function fix(t){
+  var v=t.nodeValue,n=v;
+  if(n.indexOf("AED")>-1)n=n.replace(/AED(?=\d)/g,"AED ");
+  if(/\(\d+ Items\)/.test(n))n=n.replace(/\((\d+) Items\)/g,function(m,c){return "("+c+(c==="1"?" item)":" items)");});
+  if(n!==v)t.nodeValue=n;
+}
+function walk(root){
+  if(isAr()||!root)return;
+  if(root.nodeType===3){fix(root);return;}
+  if(root.nodeType!==1)return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),t;
+  while((t=w.nextNode())){if(t.parentNode&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(t.parentNode.nodeName))continue;fix(t);}
+}
+function init(){
+  var shell=document.querySelector(".phx-shell");if(!shell)return;
+  walk(shell);
+  new MutationObserver(function(ms){if(isAr())return;ms.forEach(function(m){if(m.type==="characterData")fix(m.target);else Array.prototype.forEach.call(m.addedNodes,walk);});}).observe(shell,{childList:true,subtree:true,characterData:true});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
