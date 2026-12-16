@@ -1052,3 +1052,7 @@ html.ph-motion[dir] .ph-reveal-r:not(.is-in), html.ph-motion[dir] .ph-reveal-l:n
   .ph-body .ph-header-top .ph-lang .ph-lang-current { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   .ph-body .ph-header-top .ph-lang svg { width:18px; height:18px; }
 }
+
+/* V9.7.6: iPhone Arabic - Safari breaks Arabic letter joining when letter-spacing is set, and the English pages only load a 7-letter Arabic font subset */
+html[dir=rtl] body, html[dir=rtl] body *, .ph-body :lang(ar) { letter-spacing:0 !important; }
+html:not([dir=rtl]) .ph-body .ph-feat .ph-fx-alt:not(.is-latin) { font-family:"Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif; font-weight:500; }
