@@ -1235,5 +1235,17 @@ window.PH_I18N.ar = {
     "Multiplex": "ملتيبلكس",
     "NEOM": "نيوم",
     "Turner & Townsend": "تيرنر آند تاونسند",
-    "X (Twitter)": "إكس (تويتر سابقًا)"
+    "X (Twitter)": "إكس (تويتر سابقًا)",
+    "Thank you for your order": "شكراً لطلبك",
+    "We have received your order and sent a summary to your email. Our nursery team will review it and confirm shortly.": "استلمنا طلبك وأرسلنا ملخصه إلى بريدك الإلكتروني. سيراجعه فريق المشتل ويؤكده قريباً.",
+    "What happens next": "الخطوات التالية",
+    "Your order summary has been emailed to you.": "أرسلنا ملخص طلبك إلى بريدك الإلكتروني.",
+    "Confirmation & tax invoice": "التأكيد والفاتورة الضريبية",
+    "Once we confirm stock, you will receive an order confirmation and your tax invoice by email.": "بعد التأكد من توفر المنتجات، ستصلك رسالة تأكيد الطلب والفاتورة الضريبية عبر البريد الإلكتروني.",
+    "Delivery or collection": "التوصيل أو الاستلام",
+    "Our team will contact you to arrange a convenient delivery time.": "سيتواصل معك فريقنا لتحديد موعد توصيل مناسب.",
+    "Need help with your order?": "هل تحتاج إلى مساعدة بخصوص طلبك؟",
+    "Call, WhatsApp or email us and quote your order number.": "اتصل بنا أو راسلنا عبر واتساب أو البريد الإلكتروني مع ذكر رقم طلبك.",
+    "WhatsApp": "واتساب",
+    "Subtotal (1 item)": "المجموع الفرعي (منتج واحد)"
 };
