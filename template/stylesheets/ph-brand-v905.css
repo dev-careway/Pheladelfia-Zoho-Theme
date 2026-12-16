@@ -1044,3 +1044,11 @@ html.ph-motion[dir] .ph-reveal-r:not(.is-in), html.ph-motion[dir] .ph-reveal-l:n
   .ph-body .ph-header-top .ph-logo img.ph-store-logo { height:40px; max-width:66px; }
   .ph-body.is-home > .ph-header .ph-header-top .ph-logo { padding-inline:10px; }
 }
+
+/* V9.7.5b: phones - language switch as a round globe button so the logo sits exactly in the centre */
+@media (max-width:480px) {
+  .ph-body .ph-header-top { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
+  .ph-body .ph-header-top .ph-lang { width:44px; height:44px; min-width:44px; padding:0; justify-content:center; gap:0; border-radius:50%; }
+  .ph-body .ph-header-top .ph-lang .ph-lang-current { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .ph-body .ph-header-top .ph-lang svg { width:18px; height:18px; }
+}
