@@ -985,3 +985,62 @@ html[dir=rtl] .ph-body .ph-feat .ph-product-card:hover .ph-fx-cta i { transform:
   .ph-body .ph-feat .ph-fx-facts dd { font-size:14.5px; }
   .ph-body .ph-feat .ph-fx-cta { align-self:stretch; justify-content:center; }
 }
+
+/* V9.7.5: hero slider - clean crossfade (no sideways slide, no white flash) + gentle zoom */
+.ph-body .ph-hero-slider { background:#0F2A1E; }
+.ph-body .ph-hero-slider .ph-hero-slide,
+html[dir] .ph-body .ph-hero-slider .ph-hero-slide:not(.is-active) { transform:none; z-index:0; transition:opacity 0s linear 1.2s, visibility 0s linear 1.2s; }
+.ph-body .ph-hero-slider .ph-hero-slide.is-active { z-index:1; opacity:1; visibility:visible; transform:none; transition:opacity 1.2s ease; }
+.ph-body .ph-hero-slider .ph-hero-slide:not(.is-active) .ph-wrap { opacity:0; transition:opacity .35s ease; }
+.ph-body .ph-hero-slider .ph-hero-slide.is-active .ph-wrap { opacity:1; transition:opacity .7s ease .5s; }
+.ph-body .ph-hero-slider .ph-hero-media { overflow:hidden; background:#0F2A1E; }
+.ph-body .ph-hero-slider .ph-hero-media img { transform:scale(1.05); transition:transform 8s ease-out; }
+.ph-body .ph-hero-slider .ph-hero-slide.is-active .ph-hero-media img { transform:scale(1); }
+/* other pages: scroll-reveal moves up softly instead of sliding in sideways */
+html.ph-motion[dir] .ph-reveal-r:not(.is-in), html.ph-motion[dir] .ph-reveal-l:not(.is-in) { transform:translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .ph-body .ph-hero-slider .ph-hero-slide, .ph-body .ph-hero-slider .ph-hero-slide .ph-wrap, .ph-body .ph-hero-slider .ph-hero-media img { transition:none !important; transform:none !important; }
+}
+
+/* V9.7.5: mobile header - one-line announcement, cleaner logo */
+/* Announcement bar (phones + tablets): one centred line, 34px tall, smaller pin.
+   English phones under 390px swap to the shorter phrase (.ph-topbar-short, hidden by default in the markup);
+   the Arabic line is shorter and stays in full. */
+@media(max-width:980px) {
+  .ph-body .ph-topbar { min-height:34px; overflow:hidden; }
+  .ph-body .ph-topbar .ph-wrap { min-height:34px; padding-block:0; justify-content:center; gap:0; }
+  .ph-body .ph-topbar-msg { display:flex; align-items:center; justify-content:center; gap:6px; max-width:100%; min-width:0; font-size:12px; line-height:1.25; font-weight:500; letter-spacing:.01em; white-space:nowrap; text-align:center; }
+  .ph-body .ph-topbar-msg > span { min-width:0; overflow:hidden; text-overflow:ellipsis; }
+  .ph-body .ph-topbar-msg svg { flex:0 0 13px; width:13px; height:13px; }
+  html[dir=rtl] .ph-body .ph-topbar-msg { letter-spacing:0; }
+}
+@media(max-width:640px) {
+  .ph-body .ph-topbar-msg { font-size:11px; letter-spacing:0; }
+  .ph-body .ph-topbar-msg svg { flex-basis:12px; width:12px; height:12px; }
+}
+@media(max-width:389px) {
+  .ph-body .ph-topbar .ph-wrap { padding-inline:16px; }
+  html:not([dir=rtl]) .ph-body .ph-topbar-msg .ph-topbar-full { display:none; }
+  html:not([dir=rtl]) .ph-body .ph-topbar-msg .ph-topbar-short[hidden] { display:inline !important; }
+}
+
+/* Logo (phones + tablets): centred between the menu button and the tools, a larger mark,
+   and on the home page an ivory leaf-tip badge tall enough that the mark sits in its straight part. */
+@media(max-width:980px) {
+  .ph-body .ph-header-top { grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr); min-height:92px; padding-block:8px; }
+  .ph-body .ph-header-top .ph-logo { grid-column:2; justify-self:center; }
+  .ph-body .ph-header-top .ph-header-tools { grid-column:3; justify-self:end; }
+  .ph-body .ph-header-top .ph-logo img.ph-store-logo { height:50px; max-width:84px; }
+  .ph-body.is-home > .ph-header .ph-header-top .ph-logo { margin-top:-9px; padding:10px 18px 30px; }
+  .ph-body.is-home > .ph-header:not(.is-stuck) .ph-header-top .ph-logo::before { filter:drop-shadow(0 8px 6px rgba(8,20,12,.24)); }
+}
+@media(max-width:640px) {
+  .ph-body .ph-header-top { grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr); min-height:84px; }
+  .ph-body .ph-header-top .ph-logo img.ph-store-logo { height:44px; max-width:74px; }
+  .ph-body.is-home > .ph-header .ph-header-top .ph-logo { padding:8px 14px 28px; }
+}
+@media(max-width:359px) {
+  .ph-body .ph-header-top { gap:6px; }
+  .ph-body .ph-header-top .ph-logo img.ph-store-logo { height:40px; max-width:66px; }
+  .ph-body.is-home > .ph-header .ph-header-top .ph-logo { padding-inline:10px; }
+}
