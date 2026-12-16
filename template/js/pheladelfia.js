@@ -3741,6 +3741,11 @@ if (!window.__phJsOnce) {
         if (translatedPrice !== null && translatedLead !== null)
           return translatedPrice + " (" + translatedLead + ")";
       }
+      var dirhamRange = key.match(
+        /^AED\s*([\d,]+(?:\.\d+)?)\s*[–-]\s*AED\s*([\d,]+(?:\.\d+)?)$/i,
+      );
+      if (dirhamRange)
+        return "\u2066" + dirhamRange[1] + " – " + dirhamRange[2] + " د.إ\u2069";
       var dirhamAmount = key.match(/^AED\s*([\d,]+(?:\.\d+)?)$/i);
       if (dirhamAmount) return "\u2066" + dirhamAmount[1] + " د.إ\u2069";
       var pair = key.match(BILINGUAL);
@@ -3763,6 +3768,8 @@ if (!window.__phJsOnce) {
       if (/^\d+ in nursery$/.test(key))
         return key.replace(" in nursery", " في المشتل");
       if (/^\d+ NOS$/.test(key)) return key.replace(" NOS", " قطعة");
+      if (/ added to your cart\.$/.test(key))
+        return key.replace(/ added to your cart\.$/, " أُضيفت إلى سلتك.");
       if (/ added to your selection\.$/.test(key))
         return key.replace(
           / added to your selection\.$/,
