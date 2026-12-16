@@ -515,3 +515,4 @@ html[dir='rtl'] .phx-r2 :is(.phx-summary-line strong,.phx-receipt-details dd) { 
   .phx-r2 .phx-r2-actions .phx-button, .phx-r2-ghost { width:100%; min-width:0; }
 }
 .phx-r2 :is(h1,h2) { font-family:"Playfair Display",Georgia,serif !important; letter-spacing:0 !important; }
+html[dir='rtl'] .phx-shell :is(.phx-button,.phx-inline-link,.phx-r2-ghost,.phx-back) > span[aria-hidden="true"] { display:inline-block; transform:scaleX(-1); }
